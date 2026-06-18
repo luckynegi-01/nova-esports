@@ -1,3 +1,4 @@
+
 "use client"
 
 import React from 'react'
@@ -26,10 +27,12 @@ import {
   MapPin,
   ExternalLink
 } from 'lucide-react'
+import { CyberneticBackground } from '@/components/CyberneticBackground'
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-black overflow-x-hidden">
+      <CyberneticBackground />
       <Navbar />
       <SocialSidebar />
 
@@ -207,10 +210,10 @@ export default function Home() {
                <Badge variant="outline" className="border-primary text-primary mb-4 italic font-black">OUR SPONSORS</Badge>
                <h2 className="heading-lg mb-8">POWERED <span className="text-primary">BY</span></h2>
                <div className="grid grid-cols-2 gap-4">
-                  {['redbull', 'monster', 'redbull', 'monster', 'redbull', 'monster'].map((s, i) => (
+                  {['sponsor-redbull', 'sponsor-monster', 'sponsor-redbull', 'sponsor-monster', 'sponsor-redbull', 'sponsor-monster'].map((s, i) => (
                     <div key={i} className="glass-card h-20 rounded-xl flex items-center justify-center p-4 hover:bg-white/5 transition-colors group">
                        <Image 
-                         src={PlaceHolderImages.find(img => img.id === `sponsor-${s}`)?.imageUrl || ''}
+                         src={PlaceHolderImages.find(img => img.id === s)?.imageUrl || ''}
                          alt="sponsor"
                          width={100}
                          height={50}
@@ -260,9 +263,9 @@ export default function Home() {
                   
                   <div className="flex-1">
                      <form className="space-y-4">
-                        <input placeholder="Your Name" className="w-full h-12 bg-white/5 border border-white/10 rounded-none px-4 focus:border-primary outline-none transition-all italic font-headline" />
-                        <input placeholder="Email Address" className="w-full h-12 bg-white/5 border border-white/10 rounded-none px-4 focus:border-primary outline-none transition-all italic font-headline" />
-                        <textarea placeholder="Message" className="w-full min-h-[120px] bg-white/5 border border-white/10 rounded-none p-4 focus:border-primary outline-none transition-all italic font-headline" />
+                        <input placeholder="Your Name" className="w-full h-12 bg-white/5 border border-white/10 rounded-none px-4 focus:border-primary outline-none transition-all italic font-headline text-white" />
+                        <input placeholder="Email Address" className="w-full h-12 bg-white/5 border border-white/10 rounded-none px-4 focus:border-primary outline-none transition-all italic font-headline text-white" />
+                        <textarea placeholder="Message" className="w-full min-h-[120px] bg-white/5 border border-white/10 rounded-none p-4 focus:border-primary outline-none transition-all italic font-headline text-white" />
                         <Button className="w-full h-12 rounded-none font-black italic tracking-widest">SEND MESSAGE</Button>
                      </form>
                   </div>

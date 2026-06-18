@@ -1,3 +1,70 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-soldier-left",
+      "description": "Futuristic soldier on left side",
+      "imageUrl": "https://picsum.photos/seed/soldier1/800/1000",
+      "imageHint": "esports soldier warrior"
+    },
+    {
+      "id": "hero-soldier-right",
+      "description": "Futuristic soldier on right side",
+      "imageUrl": "https://picsum.photos/seed/soldier2/800/1000",
+      "imageHint": "cyberpunk soldier warrior"
+    },
+    {
+      "id": "about-soldier",
+      "description": "About section soldier imagery",
+      "imageUrl": "https://picsum.photos/seed/soldier3/600/800",
+      "imageHint": "esports warrior profile"
+    },
+    {
+      "id": "team-member-1",
+      "description": "Team Manager profile",
+      "imageUrl": "https://picsum.photos/seed/team1/300/400",
+      "imageHint": "esports player portrait"
+    },
+    {
+      "id": "team-member-2",
+      "description": "Team Director profile",
+      "imageUrl": "https://picsum.photos/seed/team2/300/400",
+      "imageHint": "gamer portrait"
+    },
+    {
+      "id": "team-member-3",
+      "description": "Co-Director profile",
+      "imageUrl": "https://picsum.photos/seed/team3/300/400",
+      "imageHint": "woman gamer portrait"
+    },
+    {
+      "id": "gallery-1",
+      "description": "Esports event 1",
+      "imageUrl": "https://picsum.photos/seed/gal1/600/400",
+      "imageHint": "esports tournament stage"
+    },
+    {
+      "id": "gallery-2",
+      "description": "Esports event 2",
+      "imageUrl": "https://picsum.photos/seed/gal2/600/400",
+      "imageHint": "gaming team cheering"
+    },
+    {
+      "id": "gallery-3",
+      "description": "Esports event 3",
+      "imageUrl": "https://picsum.photos/seed/gal3/600/400",
+      "imageHint": "esports trophy"
+    },
+    {
+      "id": "sponsor-redbull",
+      "description": "Red Bull logo placeholder",
+      "imageUrl": "https://picsum.photos/seed/sponsor1/200/100",
+      "imageHint": "red bull logo"
+    },
+    {
+      "id": "sponsor-monster",
+      "description": "Monster energy logo placeholder",
+      "imageUrl": "https://picsum.photos/seed/sponsor2/200/100",
+      "imageHint": "monster energy logo"
+    }
+  ]
 }

@@ -31,7 +31,7 @@ import { CyberneticBackground } from '@/components/CyberneticBackground'
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black overflow-x-hidden lg:pl-20">
+    <main className="min-h-screen bg-black overflow-x-hidden">
       <CyberneticBackground />
       <Navbar />
       <SocialSidebar />
@@ -61,6 +61,7 @@ export default function Home() {
                   alt="character"
                   fill
                   className="object-contain object-bottom"
+                  data-ai-hint="esports soldier silhouette"
                 />
              </div>
            ))}
@@ -110,6 +111,7 @@ export default function Home() {
                alt="about-us"
                fill
                className="object-contain relative z-10"
+               data-ai-hint="esports warrior portrait"
              />
           </div>
         </div>
@@ -160,6 +162,7 @@ export default function Home() {
                       alt={member.name}
                       fill
                       className="rounded-full object-cover border-4 border-primary/20 group-hover:border-primary transition-all"
+                      data-ai-hint="esports player portrait"
                     />
                  </div>
                  <p className="text-[10px] text-primary font-black uppercase tracking-[0.2em] mb-1">{member.role}</p>
@@ -190,6 +193,7 @@ export default function Home() {
                    alt="gallery"
                    fill
                    className="object-cover group-hover:scale-110 transition-transform duration-700"
+                   data-ai-hint="esports event gallery"
                  />
                  <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
@@ -212,6 +216,7 @@ export default function Home() {
                          width={100}
                          height={50}
                          className="object-contain grayscale group-hover:grayscale-0 transition-all opacity-40 group-hover:opacity-100"
+                         data-ai-hint="esports sponsor logo"
                        />
                     </div>
                   ))}

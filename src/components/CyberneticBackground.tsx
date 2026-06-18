@@ -16,12 +16,12 @@ export const CyberneticBackground: React.FC = () => {
     renderer.setSize(window.innerWidth, window.innerHeight)
     containerRef.current.appendChild(renderer.domElement)
 
-    const particlesCount = 2000
+    const particlesCount = 3000
     const positions = new Float32Array(particlesCount * 3)
     const originalPositions = new Float32Array(particlesCount * 3)
 
     for (let i = 0; i < particlesCount * 3; i++) {
-      positions[i] = (Math.random() - 0.5) * 10
+      positions[i] = (Math.random() - 0.5) * 15
       originalPositions[i] = positions[i]
     }
 
@@ -29,10 +29,10 @@ export const CyberneticBackground: React.FC = () => {
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
 
     const material = new THREE.PointsMaterial({
-      color: 0x00A3FF, // Ocean Blue
-      size: 0.02,
+      color: 0xA855F7, // Purple
+      size: 0.015,
       transparent: true,
-      opacity: 0.6,
+      opacity: 0.4,
       blending: THREE.AdditiveBlending
     })
 
@@ -69,14 +69,13 @@ export const CyberneticBackground: React.FC = () => {
         const y = originalPositions[i3 + 1]
         const z = originalPositions[i3 + 2]
 
-        // Add subtle movement and scroll reactivity
-        positions[i3] = x + Math.sin(time + x) * 0.2 + mouseX * 0.1
-        positions[i3 + 1] = y + Math.cos(time + y) * 0.2 + (mouseY * 0.1) - (scrollY * 0.001)
-        positions[i3 + 2] = z + Math.sin(time + z) * 0.2
+        positions[i3] = x + Math.sin(time + x) * 0.3 + mouseX * 0.2
+        positions[i3 + 1] = y + Math.cos(time + y) * 0.3 + (mouseY * 0.2) - (scrollY * 0.0005)
+        positions[i3 + 2] = z + Math.sin(time + z) * 0.3
       }
 
       geometry.attributes.position.needsUpdate = true
-      points.rotation.y += 0.001
+      points.rotation.y += 0.0005
 
       renderer.render(scene, camera)
     }
@@ -102,7 +101,7 @@ export const CyberneticBackground: React.FC = () => {
   return (
     <div 
       ref={containerRef} 
-      className="fixed inset-0 z-[-1] pointer-events-none opacity-40"
+      className="fixed inset-0 z-[-1] pointer-events-none opacity-30"
     />
   )
 }

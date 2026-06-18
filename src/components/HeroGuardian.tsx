@@ -23,8 +23,8 @@ export const HeroGuardian: React.FC = () => {
     // Abstract geometric mascot (Core)
     const coreGeometry = new THREE.IcosahedronGeometry(1, 0)
     const coreMaterial = new THREE.MeshPhongMaterial({
-      color: 0x3D63F5,
-      emissive: 0x1a2a6c,
+      color: 0x00A3FF, // Ocean Blue
+      emissive: 0x003366,
       shininess: 100,
       flatShading: true,
       wireframe: true
@@ -44,7 +44,7 @@ export const HeroGuardian: React.FC = () => {
     const satCount = 6
     for(let i=0; i<satCount; i++) {
         const satGeo = new THREE.BoxGeometry(0.2, 0.2, 0.2)
-        const satMat = new THREE.MeshPhongMaterial({ color: 0x80DDFF, emissive: 0x3D63F5 })
+        const satMat = new THREE.MeshPhongMaterial({ color: 0x80DDFF, emissive: 0x00A3FF })
         const sat = new THREE.Mesh(satGeo, satMat)
         const angle = (i / satCount) * Math.PI * 2
         sat.position.x = Math.cos(angle) * 2
@@ -127,7 +127,6 @@ export const HeroGuardian: React.FC = () => {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Fallback while loading Three.js? Just a div works fine here */}
     </div>
   )
 }

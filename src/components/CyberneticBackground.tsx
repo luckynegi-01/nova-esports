@@ -29,7 +29,7 @@ export const CyberneticBackground: React.FC = () => {
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
 
     const material = new THREE.PointsMaterial({
-      color: 0x3D63F5,
+      color: 0x00A3FF, // Ocean Blue
       size: 0.02,
       transparent: true,
       opacity: 0.6,

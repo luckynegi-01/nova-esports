@@ -31,22 +31,22 @@ import { CyberneticBackground } from '@/components/CyberneticBackground'
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black overflow-x-hidden">
+    <main className="min-h-screen bg-black overflow-x-hidden lg:pl-20">
       <CyberneticBackground />
       <Navbar />
       <SocialSidebar />
 
       {/* HERO SECTION */}
       <section id="home" className="relative min-h-screen flex flex-col items-center justify-center pt-20 px-6 overflow-hidden">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-12 w-full max-w-7xl">
-          <div className="flex-1 text-right">
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col md:flex-row items-center gap-12 w-full max-w-7xl">
+          <div className="flex-1 text-center md:text-right">
              <h1 className="heading-xl text-white">NOVA</h1>
              <p className="text-[10px] tracking-[0.5em] text-muted-foreground mt-2 uppercase">Innovate. Inspire.</p>
           </div>
           <div className="flex-none">
              <Hero3DLogo />
           </div>
-          <div className="flex-1 text-left">
+          <div className="flex-1 text-center md:text-left">
              <h1 className="heading-xl text-white">FORCE</h1>
              <p className="text-[10px] tracking-[0.5em] text-muted-foreground mt-2 uppercase">Impact. Lead.</p>
           </div>
@@ -55,7 +55,7 @@ export default function Home() {
         {/* Soldier Silhouette Mockup */}
         <div className="relative z-10 mt-64 w-full max-w-5xl h-[300px] flex items-end justify-center gap-4">
            {[1, 2, 3, 4].map((i) => (
-             <div key={i} className="relative w-40 h-64 grayscale contrast-125 opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-500 cursor-pointer">
+             <div key={i} className="relative w-40 h-64 grayscale contrast-125 opacity-30 hover:opacity-100 hover:grayscale-0 transition-all duration-500 cursor-pointer">
                 <Image 
                   src={PlaceHolderImages.find(img => img.id === 'about-soldier')?.imageUrl || ''}
                   alt="character"
@@ -137,9 +137,6 @@ export default function Home() {
               </div>
             ))}
          </div>
-         <div className="mt-12 text-center">
-            <Button className="rounded-none px-12 italic font-black">VIEW ALL EVENTS</Button>
-         </div>
       </section>
 
       {/* TEAM SECTION */}
@@ -173,9 +170,6 @@ export default function Home() {
                  </div>
               </div>
             ))}
-         </div>
-         <div className="mt-12 text-center">
-            <Button variant="outline" className="rounded-none px-12 italic font-black">VIEW ALL MEMBERS</Button>
          </div>
       </section>
 
@@ -246,12 +240,6 @@ export default function Home() {
                               <MapPin size={18} />
                            </div>
                            <p className="font-headline font-bold text-sm tracking-widest">New Delhi, India</p>
-                        </div>
-                        <div className="flex items-center gap-4 group">
-                           <div className="w-10 h-10 rounded-full glass-card flex items-center justify-center group-hover:text-primary transition-colors">
-                              <Globe size={18} />
-                           </div>
-                           <p className="font-headline font-bold text-sm tracking-widest">www.espotorg.com</p>
                         </div>
                      </div>
                      <div className="flex gap-4">

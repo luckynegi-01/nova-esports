@@ -1,10 +1,8 @@
 
 "use client"
 
-import React, { useState, useEffect } from 'react'
+import React from 'react'
 import Link from 'next/link'
-import { Menu, X } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
 const navLinks = [
@@ -18,76 +16,49 @@ const navLinks = [
 ]
 
 export const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
   return (
-    <nav className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 py-4",
-      isScrolled ? "bg-black/90 backdrop-blur-xl border-b border-primary/20 py-3 shadow-[0_4px_30px_rgba(168,85,247,0.1)]" : "bg-transparent"
-    )}>
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-10 h-10 rounded-full border-2 border-primary flex items-center justify-center font-headline font-black text-xl text-white group-hover:bg-primary transition-all duration-300 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.5)]">
-            e
-          </div>
-          <span className="hidden sm:block text-xs font-headline font-black tracking-widest italic text-white group-hover:text-primary transition-colors">E-SPOT</span>
-        </Link>
+    <nav className="fixed left-0 top-0 bottom-0 w-20 z-50 bg-black/60 backdrop-blur-2xl border-r border-white/5 flex flex-col items-center py-10 gap-16 group hover:w-64 transition-all duration-500 ease-in-out overflow-hidden hidden lg:flex">
+      {/* Logo Area */}
+      <Link href="/" className="flex items-center gap-4 px-6 w-full">
+        <div className="w-10 h-10 min-w-[40px] rounded-full border-2 border-primary flex items-center justify-center font-headline font-black text-xl text-white shadow-[0_0_20px_rgba(168,85,247,0.3)] group-hover:bg-primary transition-all duration-300">
+          e
+        </div>
+        <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xs font-headline font-black tracking-widest italic text-white whitespace-nowrap">
+          E-SPOT ORG
+        </span>
+      </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <Link 
-              key={link.name} 
-              href={link.href}
-              className="text-xs font-headline font-bold tracking-[0.2em] text-white/70 hover:text-primary hover:neon-text-primary transition-all duration-300"
-            >
+      {/* Vertical Navigation Links */}
+      <div className="flex flex-col gap-10 w-full">
+        {navLinks.map((link) => (
+          <Link 
+            key={link.name} 
+            href={link.href}
+            className="flex items-center gap-8 px-8 py-1 w-full group/link relative"
+          >
+            {/* Dot Indicator */}
+            <div className="w-1.5 h-1.5 min-w-[6px] rounded-full bg-primary/30 group-hover/link:bg-primary group-hover/link:scale-150 transition-all shadow-[0_0_10px_rgba(168,85,247,0)] group-hover/link:shadow-[0_0_10px_rgba(168,85,247,0.8)]" />
+            
+            {/* Label */}
+            <span className="text-[10px] font-headline font-bold tracking-[0.4em] text-white/40 hover:text-primary transition-all whitespace-nowrap opacity-0 group-hover:opacity-100 group-hover:translate-x-0 -translate-x-4 duration-300">
               {link.name}
-            </Link>
-          ))}
-        </div>
+            </span>
 
-        <div className="hidden lg:block">
-          <Button className="bg-primary hover:bg-primary/80 text-white font-headline font-black uppercase tracking-widest text-xs h-10 px-8 rounded-none skew-x-[-12deg] transition-all hover:shadow-[0_0_20px_rgba(168,85,247,0.4)]">
-            <span className="skew-x-[12deg]">JOIN US</span>
-          </Button>
-        </div>
-
-        {/* Mobile Toggle */}
-        <button 
-          className="lg:hidden text-white p-2 hover:bg-white/5 rounded-lg transition-colors"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? <X /> : <Menu />}
-        </button>
+            {/* Hover Background Bar */}
+            <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary scale-y-0 group-hover/link:scale-y-100 transition-transform origin-center" />
+          </Link>
+        ))}
+      </div>
+      
+      {/* Decorative vertical text */}
+      <div className="mt-auto pb-10 pointer-events-none overflow-hidden h-40">
+        <p className="text-[9px] font-black uppercase tracking-[1.5em] text-white/5 [writing-mode:vertical-lr] rotate-180 whitespace-nowrap">
+          NOVA FORCE ELITE FORCE
+        </p>
       </div>
 
-      {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div className="lg:hidden absolute top-full left-0 right-0 bg-black/95 backdrop-blur-2xl border-b border-primary/20 p-6 flex flex-col gap-6 animate-in fade-in slide-in-from-top-4 duration-300">
-          {navLinks.map((link) => (
-            <Link 
-              key={link.name} 
-              href={link.href}
-              className="text-sm font-headline font-bold tracking-[0.3em] text-white/80 hover:text-primary text-center"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              {link.name}
-            </Link>
-          ))}
-          <Button className="w-full bg-primary font-headline font-black uppercase tracking-widest text-xs h-12 rounded-none">
-            JOIN US
-          </Button>
-        </div>
-      )}
+      {/* Decorative scanline for sidebar */}
+      <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(168,85,247,0.02)_1px,transparent_1px)] bg-[length:100%_4px] opacity-20" />
     </nav>
   )
 }

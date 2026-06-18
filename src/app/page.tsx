@@ -1,6 +1,7 @@
+
 "use client"
 
-import React from 'react'
+import React, { useState } from 'react'
 import Image from 'next/image'
 import { CyberneticBackground } from '@/components/CyberneticBackground'
 import { Button } from '@/components/ui/button'
@@ -22,16 +23,33 @@ import {
   Twitter,
   Instagram,
   ChevronRight,
-  Activity
+  Activity,
+  Menu,
+  X
 } from 'lucide-react'
 import { PlaceHolderImages } from '@/lib/placeholder-images'
 import { MatchStrategist } from '@/components/MatchStrategist'
 import { GlitchLeaderboard } from '@/components/GlitchLeaderboard'
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 
 export default function Home() {
+  const [isOpen, setIsOpen] = useState(false)
   const heroLeft = PlaceHolderImages.find(img => img.id === 'hero-soldier-left')
   const heroRight = PlaceHolderImages.find(img => img.id === 'hero-soldier-right')
   const aboutSoldier = PlaceHolderImages.find(img => img.id === 'about-soldier')
+
+  const navLinks = [
+    { name: 'Home', href: '#' },
+    { name: 'About', href: '#about' },
+    { name: 'Events', href: '#events' },
+    { name: 'Gallery', href: '#gallery' },
+    { name: 'Sponsors', href: '#sponsors' },
+    { name: 'Contact', href: '#contact' },
+  ]
 
   return (
     <main className="relative min-h-screen bg-background">
@@ -46,23 +64,56 @@ export default function Home() {
             </div>
             <span className="text-xl font-headline font-bold tracking-tighter neon-text-primary">NOVA ESPORTS</span>
           </div>
+          
+          {/* Desktop Links */}
           <div className="hidden lg:flex items-center gap-10 text-[10px] font-bold tracking-[0.2em] text-muted-foreground uppercase">
-            <a href="#" className="hover:text-primary transition-colors">Home</a>
-            <a href="#about" className="hover:text-primary transition-colors">About</a>
-            <a href="#events" className="hover:text-primary transition-colors">Events</a>
-            <a href="#team" className="hover:text-primary transition-colors">Team</a>
-            <a href="#gallery" className="hover:text-primary transition-colors">Gallery</a>
-            <a href="#sponsors" className="hover:text-primary transition-colors">Sponsors</a>
-            <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
+            {navLinks.map((link) => (
+              <a 
+                key={link.name} 
+                href={link.href} 
+                className="hover:text-primary transition-colors"
+              >
+                {link.name}
+              </a>
+            ))}
           </div>
-          <Button className="bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-widest px-8 neon-breathe h-11">
-            JOIN US
-          </Button>
+
+          <div className="flex items-center gap-4">
+            <Button className="hidden md:flex bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-widest px-8 neon-breathe h-11">
+              JOIN US
+            </Button>
+
+            {/* Mobile Menu Trigger */}
+            <Sheet open={isOpen} onOpenChange={setIsOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="lg:hidden text-white">
+                  <Menu className="w-6 h-6" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="bg-background/95 backdrop-blur-xl border-white/5 p-10">
+                <div className="flex flex-col gap-8 mt-10">
+                  {navLinks.map((link) => (
+                    <a 
+                      key={link.name} 
+                      href={link.href} 
+                      onClick={() => setIsOpen(false)}
+                      className="text-2xl font-headline font-bold uppercase tracking-tighter hover:text-primary transition-colors"
+                    >
+                      {link.name}
+                    </a>
+                  ))}
+                  <Button className="bg-primary text-white font-bold uppercase tracking-widest mt-4">
+                    JOIN US
+                  </Button>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+      <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
         {/* Background Soldiers */}
         <div className="absolute inset-y-0 left-0 w-1/3 opacity-40 mix-blend-screen pointer-events-none hidden lg:block">
           <Image 
@@ -167,7 +218,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Team Section */}
+      {/* Team Section (Kept for content, removed from navbar) */}
       <section id="team" className="py-32 px-6">
         <div className="max-w-7xl mx-auto">
           <h2 className="section-heading"><Users className="text-primary" /> OUR TEAM</h2>
@@ -199,13 +250,10 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <div className="mt-12 text-center">
-            <Button variant="outline" className="border-primary/40 text-primary hover:bg-primary/10 h-12 px-10 uppercase tracking-widest font-bold">VIEW ALL MEMBERS</Button>
-          </div>
         </div>
       </section>
 
-      {/* AI Strategist (Re-Integrated) */}
+      {/* AI Strategist */}
       <section className="bg-black/40">
         <MatchStrategist />
       </section>
@@ -233,9 +281,6 @@ export default function Home() {
                 </CardContent>
               </Card>
             ))}
-          </div>
-          <div className="mt-12 text-center">
-            <Button variant="outline" className="border-primary/40 text-primary hover:bg-primary/10 h-12 px-10 uppercase tracking-widest font-bold">VIEW ALL EVENTS</Button>
           </div>
         </div>
       </section>
@@ -322,11 +367,6 @@ export default function Home() {
                   <div className="text-xl font-headline font-bold">New Delhi, India</div>
                 </div>
               </div>
-              <div className="pt-8 flex gap-4">
-                 <button className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center hover:bg-primary transition-colors"><Instagram className="w-5 h-5" /></button>
-                 <button className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center hover:bg-primary transition-colors"><Activity className="w-5 h-5" /></button>
-                 <button className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center hover:bg-primary transition-colors"><Youtube className="w-5 h-5" /></button>
-              </div>
             </div>
             
             <form className="glass-card p-8 space-y-6 neon-border">
@@ -360,22 +400,18 @@ export default function Home() {
           <div>
             <h4 className="text-xs font-headline font-bold uppercase tracking-[0.2em] mb-6 text-primary">Quick Links</h4>
             <ul className="space-y-4 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-              <li><a href="#" className="hover:text-primary transition-colors">Home</a></li>
-              <li><a href="#about" className="hover:text-primary transition-colors">About Us</a></li>
-              <li><a href="#events" className="hover:text-primary transition-colors">Events</a></li>
-              <li><a href="#team" className="hover:text-primary transition-colors">Team</a></li>
-              <li><a href="#gallery" className="hover:text-primary transition-colors">Gallery</a></li>
+              {navLinks.map((link) => (
+                <li key={link.name}><a href={link.href} className="hover:text-primary transition-colors">{link.name}</a></li>
+              ))}
             </ul>
           </div>
           
           <div>
             <h4 className="text-xs font-headline font-bold uppercase tracking-[0.2em] mb-6 text-primary">Support</h4>
             <ul className="space-y-4 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-              <li><a href="#" className="hover:text-primary transition-colors">Contact Us</a></li>
+              <li><a href="#contact" className="hover:text-primary transition-colors">Contact Us</a></li>
               <li><a href="#" className="hover:text-primary transition-colors">Join Us</a></li>
               <li><a href="#" className="hover:text-primary transition-colors">FAQs</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Terms & Conditions</a></li>
             </ul>
           </div>
 

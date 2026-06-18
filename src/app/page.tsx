@@ -38,6 +38,7 @@ export default function Home() {
 
       {/* HERO SECTION */}
       <section id="home" className="relative min-h-screen flex flex-col items-center justify-center pt-20 px-6 overflow-hidden">
+        {/* Centered Typography layout */}
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col md:flex-row items-center gap-12 w-full max-w-7xl">
           <div className="flex-1 text-center md:text-right">
              <h1 className="heading-xl text-white">NOVA</h1>
@@ -52,7 +53,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Soldier Silhouette Mockup */}
+        {/* Soldier Silhouette Mockup in background */}
         <div className="relative z-10 mt-64 w-full max-w-5xl h-[300px] flex items-end justify-center gap-4">
            {[1, 2, 3, 4].map((i) => (
              <div key={i} className="relative w-40 h-64 grayscale contrast-125 opacity-30 hover:opacity-100 hover:grayscale-0 transition-all duration-500 cursor-pointer">

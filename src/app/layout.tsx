@@ -2,14 +2,14 @@ import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'NovaPulse | Esports Evolution',
+  title: 'NOVA ESPORTS | Esports Evolution',
   description: 'The futuristic hub for digital high-energy competition.',
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.AbcNode;
 }>) {
   return (
     <html lang="en" className="dark">

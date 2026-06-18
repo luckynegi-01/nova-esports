@@ -21,7 +21,7 @@ export default function Home() {
             <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(61,99,245,0.6)]">
               <Activity className="text-white w-5 h-5" />
             </div>
-            <span className="text-2xl font-headline font-bold tracking-tighter neon-text-primary">NOVAPULSE</span>
+            <span className="text-2xl font-headline font-bold tracking-tighter neon-text-primary">NOVA ESPORTS</span>
           </div>
           <div className="hidden md:flex items-center gap-8 text-sm font-medium tracking-widest text-muted-foreground uppercase">
             <a href="#" className="hover:text-primary transition-colors">Leaderboard</a>
@@ -46,7 +46,7 @@ export default function Home() {
               ASCEND TO <br /> <span className="text-accent italic">DIGITAL</span> IMMORTALITY
             </h1>
             <p className="text-xl text-muted-foreground max-w-xl leading-relaxed">
-              NovaPulse is the nexus of high-velocity esports. Experience a futuristic ecosystem driven by quantum analytics and celestial competition.
+              NOVA ESPORTS is the nexus of high-velocity esports. Experience a futuristic ecosystem driven by quantum analytics and celestial competition.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-10 neon-breathe group">
@@ -111,7 +111,7 @@ export default function Home() {
           <div className="col-span-2 space-y-6">
             <div className="flex items-center gap-2">
               <Activity className="text-primary w-8 h-8" />
-              <span className="text-3xl font-headline font-bold tracking-tighter">NOVAPULSE</span>
+              <span className="text-3xl font-headline font-bold tracking-tighter">NOVA ESPORTS</span>
             </div>
             <p className="text-muted-foreground max-w-sm">
               The evolution of competitive gaming. Powered by neural networks and cosmic energy.
@@ -151,7 +151,7 @@ export default function Home() {
         </div>
         
         <div className="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-muted-foreground tracking-widest uppercase">
-          <span>© 2024 NOVAPULSE PROTOCOL. ALL RIGHTS SYNCHRONIZED.</span>
+          <span>© 2024 NOVA ESPORTS PROTOCOL. ALL RIGHTS SYNCHRONIZED.</span>
           <div className="flex gap-8">
             <span>UPTIME: 99.99%</span>
             <span>PING: 0.1MS</span>

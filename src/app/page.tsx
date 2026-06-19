@@ -1,14 +1,11 @@
-
 "use client"
 
 import React from 'react'
-import Image from 'next/image'
 import { Navbar } from '@/components/Navbar'
 import { Hero3DLogo } from '@/components/Hero3DLogo'
 import { PlaceHolderImages } from '@/lib/placeholder-images'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
 import { 
   Trophy, 
   Users, 
@@ -22,9 +19,13 @@ import {
   Twitter,
   Youtube,
   Disc as Discord,
-  ExternalLink
+  ExternalLink,
+  Zap
 } from 'lucide-react'
 import { CyberneticBackground } from '@/components/CyberneticBackground'
+import { MatchDashboard } from '@/components/MatchDashboard'
+import { QualifiedTeams } from '@/components/QualifiedTeams'
+import Image from 'next/image'
 
 export default function Home() {
   return (
@@ -34,7 +35,6 @@ export default function Home() {
 
       {/* HERO SECTION */}
       <section id="home" className="relative min-h-screen flex flex-col items-center justify-center pt-40 px-6 overflow-hidden">
-        {/* Centered Typography layout */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col md:flex-row items-center gap-12 w-full max-w-7xl z-10">
           <div className="flex-1 text-center md:text-right">
              <h1 className="heading-xl text-white">NOVA</h1>
@@ -102,25 +102,32 @@ export default function Home() {
       {/* EVENTS SECTION */}
       <section id="events" className="section-container">
          <div className="mb-16 text-center">
-            <Badge variant="outline" className="border-primary text-primary mb-6 italic font-black uppercase px-6 py-1">OUR EVENTS</Badge>
+            <Badge variant="outline" className="border-primary text-primary mb-6 italic font-black uppercase px-6 py-1">GRAND ARENA</Badge>
             <h2 className="heading-lg text-5xl">UPCOMING <span className="text-primary">BATTLES</span></h2>
          </div>
-         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              { title: 'DAILY SCRIMS', desc: 'Every Day', icon: Sword },
-              { title: 'WEEKLY TOURNEY', desc: 'Every Sunday', icon: Target },
-              { title: 'MONTHLY CHAMP', desc: 'Once a Month', icon: Medal },
-              { title: 'SPECIAL EVENTS', desc: 'Stay Tuned', icon: Star }
-            ].map((event, i) => (
-              <div key={i} className="glass-card p-10 rounded-3xl text-center group hover:neon-border transition-all cursor-pointer">
-                 <div className="w-20 h-20 rounded-3xl bg-primary/10 flex items-center justify-center mx-auto mb-8 group-hover:scale-110 group-hover:bg-primary/30 transition-all">
-                    <event.icon className="text-primary w-10 h-10" />
-                 </div>
-                 <h3 className="text-xl font-headline font-black uppercase tracking-tight mb-3 italic">{event.title}</h3>
-                 <p className="text-xs text-muted-foreground uppercase tracking-widest">{event.desc}</p>
-              </div>
-            ))}
+
+         <div className="grid lg:grid-cols-3 gap-12 mb-24">
+            <div className="lg:col-span-2">
+               <MatchDashboard />
+            </div>
+            <div className="space-y-8">
+               <div className="glass-card p-8 rounded-3xl border-t-2 border-primary/50">
+                  <Zap className="text-primary w-8 h-8 mb-4 animate-pulse" />
+                  <h4 className="text-xl font-headline font-black italic uppercase mb-2">QUICK JOIN</h4>
+                  <p className="text-xs text-muted-foreground uppercase tracking-widest leading-loose mb-6">Open registration for Daily Scrims is now active. Claim your slot before they fill up.</p>
+                  <Button className="w-full bg-primary hover:bg-primary/80 font-black italic tracking-widest uppercase py-6">REGISTER NOW</Button>
+               </div>
+               <div className="glass-card p-8 rounded-3xl border-t-2 border-secondary/50">
+                  <Trophy className="text-secondary w-8 h-8 mb-4" />
+                  <h4 className="text-xl font-headline font-black italic uppercase mb-2">PRIZE POOL</h4>
+                  <p className="text-3xl font-headline font-black text-white italic">$25,000</p>
+                  <p className="text-[10px] text-muted-foreground uppercase tracking-widest mt-1">GRAND FINALS POOL</p>
+               </div>
+            </div>
          </div>
+
+         {/* Qualified Teams Section */}
+         <QualifiedTeams />
       </section>
 
       {/* FOOTER */}
@@ -132,7 +139,6 @@ export default function Home() {
                   <p className="text-[10px] text-muted-foreground tracking-[0.2em] font-medium uppercase">© 2024. ALL RIGHTS RESERVED.</p>
                </div>
                
-               {/* Consolidated Social Media Icons */}
                <div className="flex items-center gap-6">
                   <a href="#" className="w-12 h-12 glass-card rounded-2xl flex items-center justify-center hover:bg-primary/20 hover:text-primary hover:neon-border transition-all group">
                      <Instagram size={24} className="group-hover:scale-110 transition-transform" />

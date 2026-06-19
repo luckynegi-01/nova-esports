@@ -91,7 +91,7 @@ export const Hero3DLogo = () => {
         <div className="relative w-40 h-40 md:w-56 md:h-56 animate-pulse">
           <Image 
             src={logoImage?.imageUrl || ''} 
-            alt="Nova Forge Logo" 
+            alt="Nova Forge NF Logo" 
             fill 
             className="object-contain drop-shadow-[0_0_30px_rgba(255,184,0,0.5)]" 
           />

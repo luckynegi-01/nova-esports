@@ -46,10 +46,10 @@ export const Navbar = () => {
           <div className="relative w-12 h-12 md:w-16 md:h-16 rounded-2xl border-2 border-primary flex items-center justify-center overflow-hidden bg-black/40 shadow-[0_0_20px_rgba(255,184,0,0.3)] group-hover:bg-primary/10 transition-all">
             <Image 
               src={logoImage?.imageUrl || ''} 
-              alt="Nova Forge Logo" 
+              alt="Nova Forge NF Logo" 
               fill 
               className="object-contain p-2"
-              data-ai-hint="esports logo NF hexagon"
+              data-ai-hint="esports logo NF hexagon tactical"
             />
           </div>
           <div className="flex flex-col">

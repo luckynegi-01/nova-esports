@@ -14,40 +14,97 @@ export const CyberneticBackground: React.FC = () => {
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
     
     renderer.setSize(window.innerWidth, window.innerHeight)
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     containerRef.current.appendChild(renderer.domElement)
 
-    const particlesCount = 4000
-    const positions = new Float32Array(particlesCount * 3)
-    const originalPositions = new Float32Array(particlesCount * 3)
-
-    for (let i = 0; i < particlesCount * 3; i++) {
-      positions[i] = (Math.random() - 0.5) * 15
-      originalPositions[i] = positions[i]
+    /**
+     * Galaxy Parameters
+     */
+    const parameters = {
+      count: 15000,
+      size: 0.015,
+      radius: 8,
+      branches: 3,
+      spin: 1,
+      randomness: 0.5,
+      randomnessPower: 3,
+      insideColor: '#A855F7',
+      outsideColor: '#1e1b4b'
     }
 
-    const geometry = new THREE.BufferGeometry()
-    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+    let geometry: THREE.BufferGeometry | null = null
+    let material: THREE.PointsMaterial | null = null
+    let points: THREE.Points | null = null
 
-    const material = new THREE.PointsMaterial({
-      color: 0xA855F7, // Neon Purple
-      size: 0.02,
-      transparent: true,
-      opacity: 0.3,
-      blending: THREE.AdditiveBlending
-    })
+    const generateGalaxy = () => {
+      if (points !== null) {
+        geometry?.dispose()
+        material?.dispose()
+        scene.remove(points)
+      }
 
-    const points = new THREE.Points(geometry, material)
-    scene.add(points)
+      geometry = new THREE.BufferGeometry()
+      const positions = new Float32Array(parameters.count * 3)
+      const colors = new Float32Array(parameters.count * 3)
 
-    camera.position.z = 5
+      const colorInside = new THREE.Color(parameters.insideColor)
+      const colorOutside = new THREE.Color(parameters.outsideColor)
+
+      for (let i = 0; i < parameters.count; i++) {
+        const i3 = i * 3
+
+        // Position
+        const radius = Math.random() * parameters.radius
+        const spinAngle = radius * parameters.spin
+        const branchAngle = ((i % parameters.branches) / parameters.branches) * Math.PI * 2
+
+        const randomX = Math.pow(Math.random(), parameters.randomnessPower) * (Math.random() < 0.5 ? 1 : -1) * parameters.randomness * radius
+        const randomY = Math.pow(Math.random(), parameters.randomnessPower) * (Math.random() < 0.5 ? 1 : -1) * parameters.randomness * radius
+        const randomZ = Math.pow(Math.random(), parameters.randomnessPower) * (Math.random() < 0.5 ? 1 : -1) * parameters.randomness * radius
+
+        positions[i3] = Math.cos(branchAngle + spinAngle) * radius + randomX
+        positions[i3 + 1] = randomY
+        positions[i3 + 2] = Math.sin(branchAngle + spinAngle) * radius + randomZ
+
+        // Color
+        const mixedColor = colorInside.clone()
+        mixedColor.lerp(colorOutside, radius / parameters.radius)
+
+        colors[i3] = mixedColor.r
+        colors[i3 + 1] = mixedColor.g
+        colors[i3 + 2] = mixedColor.b
+      }
+
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+      geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
+
+      material = new THREE.PointsMaterial({
+        size: parameters.size,
+        sizeAttenuation: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.6
+      })
+
+      points = new THREE.Points(geometry, material)
+      scene.add(points)
+    }
+
+    generateGalaxy()
+
+    camera.position.z = 8
+    camera.position.y = 4
+    camera.lookAt(0, 0, 0)
 
     let mouseX = 0
     let mouseY = 0
     let scrollY = 0
 
     const handleMouseMove = (event: MouseEvent) => {
-      mouseX = (event.clientX / window.innerWidth) * 2 - 1
-      mouseY = -(event.clientY / window.innerHeight) * 2 + 1
+      mouseX = (event.clientX / window.innerWidth) - 0.5
+      mouseY = (event.clientY / window.innerHeight) - 0.5
     }
 
     const handleScroll = () => {
@@ -60,22 +117,16 @@ export const CyberneticBackground: React.FC = () => {
     const animate = () => {
       requestAnimationFrame(animate)
 
-      const positions = geometry.attributes.position.array as Float32Array
-      const time = Date.now() * 0.0002
-
-      for (let i = 0; i < particlesCount; i++) {
-        const i3 = i * 3
-        const x = originalPositions[i3]
-        const y = originalPositions[i3 + 1]
-        const z = originalPositions[i3 + 2]
-
-        positions[i3] = x + Math.sin(time + x) * 0.4 + mouseX * 0.3
-        positions[i3 + 1] = y + Math.cos(time + y) * 0.4 + (mouseY * 0.3) - (scrollY * 0.0008)
-        positions[i3 + 2] = z + Math.sin(time + z) * 0.4
+      if (points) {
+        points.rotation.y += 0.001
+        
+        // Interactive movement
+        points.position.x += (mouseX * 0.5 - points.position.x) * 0.05
+        points.position.y += (-mouseY * 0.5 - points.position.y) * 0.05
+        
+        // Scroll reaction
+        points.rotation.x = scrollY * 0.0005
       }
-
-      geometry.attributes.position.needsUpdate = true
-      points.rotation.y += 0.001
 
       renderer.render(scene, camera)
     }
@@ -97,13 +148,15 @@ export const CyberneticBackground: React.FC = () => {
       if (containerRef.current && renderer.domElement) {
         containerRef.current.removeChild(renderer.domElement)
       }
+      geometry?.dispose()
+      material?.dispose()
     }
   }, [])
 
   return (
     <div 
       ref={containerRef} 
-      className="fixed inset-0 z-[-1] pointer-events-none opacity-40"
+      className="fixed inset-0 z-[-1] pointer-events-none bg-black"
     />
   )
 }

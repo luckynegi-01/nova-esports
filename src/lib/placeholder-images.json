@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "brand-logo",
-      "description": "Nova Forge Esports Official NF Hexagon Logo",
-      "imageUrl": "https://picsum.photos/seed/nf-logo-tactical/400/400",
-      "imageHint": "esports logo NF hexagon black white"
+      "description": "Nova Forge Esports Official NF Hexagonal Tactical Logo",
+      "imageUrl": "https://picsum.photos/seed/nf-tactical-emblem/400/400",
+      "imageHint": "tactical NF logo hexagonal emblem black white"
     },
     {
       "id": "hero-soldier-left",

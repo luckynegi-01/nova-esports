@@ -9,18 +9,16 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
 
 const navLinks = [
-  { name: 'HOME', href: '#home' },
-  { name: 'ABOUT', href: '#about' },
-  { name: 'EVENTS', href: '#events' },
-  { name: 'TEAM', href: '#team' },
-  { name: 'GALLERY', href: '#gallery' },
-  { name: 'SPONSORS', href: '#sponsors' },
-  { name: 'CONTACT', href: '#contact' },
+  { name: 'HOME', href: '/#home' },
+  { name: 'ABOUT', href: '/#about' },
+  { name: 'EVENTS', href: '/#events' },
+  { name: 'GALLERY', href: '/#gallery' },
+  { name: 'CONTACT', href: '/#contact' },
 ]
 
 export const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,17 +32,17 @@ export const Navbar = () => {
     <nav className={cn(
       "fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6 md:px-12",
       scrolled 
-        ? "bg-black/90 backdrop-blur-2xl border-b border-primary/30 py-4 shadow-[0_10px_30px_rgba(0,0,0,0.5)]" 
+        ? "bg-black/80 backdrop-blur-2xl border-b border-primary/30 py-4" 
         : "bg-transparent py-8"
     )}>
-      <div className="max-w-[1800px] mx-auto flex items-center justify-between relative">
+      <div className="max-w-[1800px] mx-auto flex items-center justify-between">
         {/* Left: Logo */}
-        <Link href="/" className="flex items-center gap-4 group shrink-0 relative z-10">
-          <div className="w-12 h-12 rounded-xl border-2 border-primary flex items-center justify-center font-headline font-black text-2xl text-white shadow-[0_0_20px_rgba(168,85,247,0.4)] group-hover:bg-primary group-hover:scale-110 transition-all duration-500 bg-black/40 backdrop-blur-sm">
+        <Link href="/" className="flex items-center gap-4 group">
+          <div className="w-14 h-14 rounded-2xl border-2 border-primary flex items-center justify-center font-headline font-black text-3xl text-white shadow-[0_0_20px_rgba(168,85,247,0.4)] group-hover:bg-primary transition-all bg-black/40">
             e
           </div>
           <div className="flex flex-col">
-            <span className="text-xl font-headline font-black tracking-[0.2em] italic text-white uppercase leading-none">
+            <span className="text-2xl font-headline font-black tracking-[0.2em] italic text-white uppercase leading-none">
               E-SPOT
             </span>
             <span className="text-[10px] tracking-[0.5em] text-primary font-bold uppercase mt-1">FORCE ELITE</span>
@@ -52,29 +50,30 @@ export const Navbar = () => {
         </Link>
 
         {/* Center: Desktop Links */}
-        <div className="hidden lg:flex items-center gap-12 absolute left-1/2 -translate-x-1/2 bg-white/5 backdrop-blur-md px-10 py-3 rounded-full border border-white/10 shadow-xl">
+        <div className="hidden lg:flex items-center gap-12 bg-white/5 backdrop-blur-md px-12 py-4 rounded-full border border-white/10">
           {navLinks.map((link) => (
             <Link 
               key={link.name} 
               href={link.href}
-              className="text-[12px] font-headline font-black tracking-[0.3em] text-white/70 hover:text-primary transition-all uppercase relative group/link"
+              className="text-[13px] font-headline font-black tracking-[0.3em] text-white/70 hover:text-primary transition-all uppercase relative group/link"
             >
               {link.name}
-              <span className="absolute -bottom-1 left-0 w-full h-[2px] bg-primary scale-x-0 group-hover/link:scale-x-100 transition-transform origin-right group-hover/link:origin-left" />
+              <span className="absolute -bottom-1 left-0 w-full h-[2px] bg-primary scale-x-0 group-hover/link:scale-x-100 transition-transform" />
             </Link>
           ))}
         </div>
 
-        {/* Right: Actions (Register & Mobile Toggle) */}
-        <div className="flex items-center gap-6 relative z-10">
-          <Button 
-            variant="outline" 
-            className="hidden md:flex rounded-none border-primary/50 hover:bg-primary hover:text-white transition-all px-8 py-6 italic font-black text-sm tracking-[0.2em] bg-transparent group overflow-hidden relative"
-          >
-            <span className="relative z-10">REGISTER HERE</span>
-            <div className="absolute inset-0 bg-primary translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0" />
-          </Button>
+        {/* Right: Register Button */}
+        <div className="flex items-center gap-6">
+          <Link href="/register">
+            <Button 
+              className="hidden md:flex rounded-xl bg-primary hover:bg-primary/80 text-white transition-all px-10 py-7 italic font-black text-base tracking-[0.2em] shadow-[0_0_20px_rgba(168,85,247,0.4)]"
+            >
+              REGISTER HERE
+            </Button>
+          </Link>
 
+          {/* Mobile Menu Toggle */}
           <div className="lg:hidden">
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
@@ -82,8 +81,8 @@ export const Navbar = () => {
                   <Menu className="w-7 h-7" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="bg-black/98 border-l border-primary/30 p-0 w-[300px] backdrop-blur-xl">
-                <div className="flex flex-col h-full pt-24 px-10 gap-10">
+              <SheetContent side="right" className="bg-black/95 border-l border-primary/30 p-10 w-[300px]">
+                <div className="flex flex-col gap-8 mt-16">
                   {navLinks.map((link) => (
                     <Link 
                       key={link.name} 
@@ -94,9 +93,11 @@ export const Navbar = () => {
                       {link.name}
                     </Link>
                   ))}
-                  <Button className="mt-4 rounded-none h-14 bg-primary font-black italic tracking-widest text-lg">
-                    REGISTER
-                  </Button>
+                  <Link href="/register" onClick={() => setIsOpen(false)}>
+                    <Button className="w-full h-14 bg-primary font-black italic tracking-widest text-lg rounded-xl">
+                      REGISTER
+                    </Button>
+                  </Link>
                 </div>
               </SheetContent>
             </Sheet>

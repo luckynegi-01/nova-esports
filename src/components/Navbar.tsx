@@ -49,7 +49,7 @@ export const Navbar = () => {
           </div>
         </Link>
 
-        {/* Desktop Links - Using Div Flexbox */}
+        {/* Desktop Links - Using Div Flexbox (No UL/LI) */}
         <div className="hidden lg:flex items-center gap-5">
           {navLinks.map((link) => (
             <Link 
@@ -76,9 +76,6 @@ export const Navbar = () => {
             </SheetTrigger>
             <SheetContent side="right" className="bg-black/95 border-l border-primary/20 p-0 w-[240px]">
               <div className="flex flex-col h-full pt-16 px-8 gap-5">
-                <div className="mb-2">
-                  <span className="text-[8px] tracking-[0.5em] text-primary font-bold uppercase">NAVIGATION</span>
-                </div>
                 {navLinks.map((link) => (
                   <Link 
                     key={link.name} 

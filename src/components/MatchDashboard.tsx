@@ -1,36 +1,36 @@
 "use client"
 
 import React from 'react'
-import { Calendar, PlayCircle, Radio, Clock } from 'lucide-react'
+import { Calendar, PlayCircle, Radio, Clock, Target } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 
 const matches = [
   {
     id: 'm1',
-    league: 'NOVA PRO LEAGUE',
-    teamA: 'TITAN ESPORTS',
-    teamB: 'VOID HUNTERS',
-    score: '2 - 1',
+    league: 'BGIS: SERIES 2024',
+    teamA: 'GODLIKE',
+    teamB: 'TEAM SOUL',
+    score: '12 - 8',
     status: 'LIVE',
-    time: 'ROUND 3 / 15:40'
+    time: 'ERANGEL / MATCH 3'
   },
   {
     id: 'm2',
-    league: 'CYBER CUP S2',
-    teamA: 'NEON DRAGONS',
-    teamB: 'ALPHA STRIKE',
+    league: 'TIER-1 DAILY SCRIMS',
+    teamA: 'TEAM XSPARK',
+    teamB: '8BIT',
     score: '0 - 0',
     status: 'UPCOMING',
-    time: 'TODAY 20:00'
+    time: 'TODAY 21:00 IST'
   },
   {
     id: 'm3',
-    league: 'QUANTUM INVITATIONAL',
-    teamA: 'STORM CHASER',
-    teamB: 'GENETIC XI',
+    league: 'BMPS: PRO SERIES',
+    teamA: 'GLOBAL ESPORTS',
+    teamB: 'RECKONING',
     score: '1 - 1',
     status: 'LIVE',
-    time: 'ROUND 2 / 12:10'
+    time: 'MIRAMAR / MATCH 1'
   }
 ]
 
@@ -39,12 +39,12 @@ export const MatchDashboard: React.FC = () => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h3 className="text-xl font-headline font-bold flex items-center gap-2">
-          <Calendar className="text-primary w-5 h-5" />
-          MATCH CONTROL
+          <Target className="text-primary w-5 h-5" />
+          BATTLE CONTROL
         </h3>
         <div className="flex gap-2">
-            <button className="px-3 py-1 rounded-full text-xs font-bold bg-primary/20 text-primary border border-primary/30">ALL</button>
-            <button className="px-3 py-1 rounded-full text-xs font-bold bg-white/5 text-muted-foreground border border-white/10 hover:border-primary/50 transition-all">LIVE</button>
+            <button className="px-3 py-1 rounded-full text-xs font-bold bg-primary/20 text-primary border border-primary/30 uppercase">ALL</button>
+            <button className="px-3 py-1 rounded-full text-xs font-bold bg-white/5 text-muted-foreground border border-white/10 hover:border-primary/50 transition-all uppercase">LIVE</button>
         </div>
       </div>
 
@@ -62,7 +62,7 @@ export const MatchDashboard: React.FC = () => {
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
                   </span>
-                  <span className="text-[10px] font-bold text-red-500">LIVE NOW</span>
+                  <span className="text-[10px] font-bold text-red-500">LIVE CAST</span>
                 </div>
               ) : (
                 <div className="flex items-center gap-1.5">
@@ -74,10 +74,10 @@ export const MatchDashboard: React.FC = () => {
 
             <div className="flex items-center justify-between gap-4">
               <div className="flex-1 text-center">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 border border-white/10 mx-auto mb-2 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 border border-white/10 mx-auto mb-2 flex items-center justify-center">
                     <span className="text-sm font-bold text-white">{match.teamA.charAt(0)}</span>
                 </div>
-                <div className="text-sm font-headline font-bold truncate">{match.teamA}</div>
+                <div className="text-sm font-headline font-bold truncate uppercase">{match.teamA}</div>
               </div>
 
               <div className="flex flex-col items-center">
@@ -85,21 +85,21 @@ export const MatchDashboard: React.FC = () => {
                   {match.status === 'LIVE' ? match.score : 'VS'}
                 </div>
                 {match.status === 'LIVE' && (
-                  <Badge className="bg-primary/20 text-primary border-primary/30 text-[8px] px-1 py-0">BO3</Badge>
+                  <Badge className="bg-primary/20 text-primary border-primary/30 text-[8px] px-1 py-0 uppercase">ERANGEL</Badge>
                 )}
               </div>
 
               <div className="flex-1 text-center">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-accent/20 to-primary/20 border border-white/10 mx-auto mb-2 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-secondary/20 to-primary/20 border border-white/10 mx-auto mb-2 flex items-center justify-center">
                     <span className="text-sm font-bold text-white">{match.teamB.charAt(0)}</span>
                 </div>
-                <div className="text-sm font-headline font-bold truncate">{match.teamB}</div>
+                <div className="text-sm font-headline font-bold truncate uppercase">{match.teamB}</div>
               </div>
             </div>
 
             <div className="mt-4 pt-4 border-t border-white/5 flex items-center justify-center">
-               <button className="flex items-center gap-2 text-[10px] font-bold tracking-widest uppercase text-muted-foreground group-hover:text-secondary transition-colors">
-                  {match.status === 'LIVE' ? <><Radio className="w-3 h-3" /> WATCH STREAM</> : <><PlayCircle className="w-3 h-3" /> SET REMINDER</>}
+               <button className="flex items-center gap-2 text-[10px] font-bold tracking-widest uppercase text-muted-foreground group-hover:text-primary transition-colors">
+                  {match.status === 'LIVE' ? <><Radio className="w-3 h-3" /> WATCH ON YOUTUBE</> : <><PlayCircle className="w-3 h-3" /> GET NOTIFIED</>}
                </button>
             </div>
           </div>

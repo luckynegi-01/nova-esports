@@ -6,8 +6,8 @@ const inter = Inter({ subsets: ["latin"], variable: '--font-inter' });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: '--font-space' });
 
 export const metadata: Metadata = {
-  title: "E-Spot Organisation | Nova Force",
-  description: "Impact. Lead. The ultimate force in esports.",
+  title: "BATTLEGROUNDS MOBILE INDIA | Pro Series",
+  description: "Official BGMI Esports Platform. Join the elite squads, participate in BGIS, and claim your Chicken Dinner.",
 };
 
 export default function RootLayout({

@@ -6,12 +6,12 @@ import { Shield, CheckCircle2 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 
 const qualifiedTeams = [
-  { id: 1, name: "NOVA ELITE", region: "EUROPE", rank: "SEED #1", logo: "https://picsum.photos/seed/team1/200/200" },
-  { id: 2, name: "VOID HUNTERS", region: "NORTH AMERICA", rank: "SEED #2", logo: "https://picsum.photos/seed/team2/200/200" },
-  { id: 3, name: "TITAN STRIKE", region: "ASIA", rank: "SEED #3", logo: "https://picsum.photos/seed/team3/200/200" },
-  { id: 4, name: "CYBER GHOSTS", region: "BRAZIL", rank: "QUALIFIER #1", logo: "https://picsum.photos/seed/team4/200/200" },
-  { id: 5, name: "NEON KINGS", region: "KOREA", rank: "QUALIFIER #2", logo: "https://picsum.photos/seed/team5/200/200" },
-  { id: 6, name: "PHANTOM 6", region: "OCEANIA", rank: "WILD CARD", logo: "https://picsum.photos/seed/team6/200/200" },
+  { id: 1, name: "GODLIKE ESPORTS", region: "INDIA", rank: "INVITED", logo: "https://picsum.photos/seed/bgmi1/200/200" },
+  { id: 2, name: "TEAM SOUL", region: "INDIA", rank: "INVITED", logo: "https://picsum.photos/seed/bgmi2/200/200" },
+  { id: 3, name: "TEAM XSPARK", region: "INDIA", rank: "BGIS SEED", logo: "https://picsum.photos/seed/bgmi3/200/200" },
+  { id: 4, name: "GLOBAL ESPORTS", region: "INDIA", rank: "QUALIFIED", logo: "https://picsum.photos/seed/bgmi4/200/200" },
+  { id: 5, name: "TEAM 8BIT", region: "INDIA", rank: "QUALIFIED", logo: "https://picsum.photos/seed/bgmi5/200/200" },
+  { id: 6, name: "RECKONING", region: "INDIA", rank: "WILD CARD", logo: "https://picsum.photos/seed/bgmi6/200/200" },
 ]
 
 export const QualifiedTeams: React.FC = () => {
@@ -19,8 +19,8 @@ export const QualifiedTeams: React.FC = () => {
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h3 className="heading-lg text-2xl">QUALIFIED <span className="text-primary">TEAMS</span></h3>
-          <p className="text-xs text-muted-foreground uppercase tracking-widest mt-1">THE ELITE SIX FOR THE GRAND FINALS</p>
+          <h3 className="heading-lg text-2xl uppercase">QUALIFIED <span className="text-primary">SQUADS</span></h3>
+          <p className="text-xs text-muted-foreground uppercase tracking-widest mt-1">THE ELITE SIX FOR THE BGIS FINALS</p>
         </div>
         <Badge variant="outline" className="border-primary/50 text-primary px-4 py-1 italic font-black uppercase">FINALS 2024</Badge>
       </div>
@@ -41,7 +41,7 @@ export const QualifiedTeams: React.FC = () => {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-headline font-black italic text-lg leading-tight">{team.name}</span>
+                <span className="font-headline font-black italic text-lg leading-tight uppercase">{team.name}</span>
                 <span className="text-[10px] text-muted-foreground uppercase tracking-tighter">{team.region}</span>
               </div>
             </div>

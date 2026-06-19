@@ -10,19 +10,19 @@
     --card-foreground: 0 0% 98%;
     --popover: 240 10% 3.9%;
     --popover-foreground: 0 0% 98%;
-    --primary: 270 100% 60%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 15.9%;
+    --primary: 45 100% 50%; /* BGMI Gold/Yellow */
+    --primary-foreground: 0 0% 0%;
+    --secondary: 30 100% 50%; /* Tactical Orange */
     --secondary-foreground: 0 0% 98%;
     --muted: 240 4.8% 15.9%;
     --muted-foreground: 240 5% 64.9%;
-    --accent: 270 100% 60%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 45 100% 50%;
+    --accent-foreground: 0 0% 0%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     --border: 240 3.7% 15.9%;
     --input: 240 3.7% 15.9%;
-    --ring: 270 100% 60%;
+    --ring: 45 100% 50%;
     --radius: 0.75rem;
   }
 }
@@ -34,9 +34,9 @@
   body {
     @apply bg-background text-foreground font-body antialiased;
     background-image: 
-      radial-gradient(circle at 50% -20%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
-      radial-gradient(circle at 0% 50%, rgba(168, 85, 247, 0.05) 0%, transparent 40%),
-      radial-gradient(circle at 100% 80%, rgba(168, 85, 247, 0.05) 0%, transparent 40%);
+      radial-gradient(circle at 50% -20%, rgba(255, 184, 0, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 0% 50%, rgba(255, 184, 0, 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 100% 80%, rgba(255, 184, 0, 0.05) 0%, transparent 40%);
   }
 }
 
@@ -46,11 +46,11 @@
   }
   
   .neon-border {
-    @apply border-primary/50 shadow-[0_0_15px_rgba(168,85,247,0.3)];
+    @apply border-primary/50 shadow-[0_0_15px_rgba(255,184,0,0.2)];
   }
 
   .neon-text-primary {
-    @apply text-primary shadow-primary drop-shadow-[0_0_8px_rgba(168,85,247,0.8)];
+    @apply text-primary shadow-primary drop-shadow-[0_0_8px_rgba(255,184,0,0.6)];
   }
 
   .glitch-text {
@@ -62,10 +62,10 @@
   }
   
   .heading-xl {
-    @apply text-5xl md:text-7xl font-headline font-black uppercase tracking-tighter italic leading-[0.9];
+    @apply text-5xl md:text-8xl font-headline font-black uppercase tracking-tighter italic leading-[0.85];
   }
 
   .heading-lg {
-    @apply text-3xl md:text-4xl font-headline font-black uppercase tracking-tight italic;
+    @apply text-3xl md:text-5xl font-headline font-black uppercase tracking-tight italic;
   }
 }

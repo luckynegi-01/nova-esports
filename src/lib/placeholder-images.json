@@ -2,87 +2,81 @@
   "placeholderImages": [
     {
       "id": "hero-soldier-left",
-      "description": "Futuristic soldier on left side",
-      "imageUrl": "https://picsum.photos/seed/soldier1/800/1000",
-      "imageHint": "esports soldier warrior"
+      "description": "BGMI character in lvl 3 gear",
+      "imageUrl": "https://picsum.photos/seed/bgmi-soldier1/800/1000",
+      "imageHint": "bgmi character level 3 helmet"
     },
     {
       "id": "hero-soldier-right",
-      "description": "Futuristic soldier on right side",
-      "imageUrl": "https://picsum.photos/seed/soldier2/800/1000",
-      "imageHint": "cyberpunk soldier warrior"
+      "description": "BGMI character with air drop",
+      "imageUrl": "https://picsum.photos/seed/bgmi-soldier2/800/1000",
+      "imageHint": "bgmi air drop crate"
     },
     {
       "id": "about-soldier",
-      "description": "About section soldier imagery",
-      "imageUrl": "https://picsum.photos/seed/soldier3/600/800",
-      "imageHint": "esports warrior profile"
+      "description": "Ghillie suit character",
+      "imageUrl": "https://picsum.photos/seed/bgmi-soldier3/600/800",
+      "imageHint": "bgmi character ghillie suit"
     },
     {
       "id": "team-member-1",
-      "description": "Team Manager profile",
-      "imageUrl": "https://picsum.photos/seed/team1/300/400",
-      "imageHint": "esports player portrait"
+      "description": "Squad Leader",
+      "imageUrl": "https://picsum.photos/seed/bgmi-p1/300/400",
+      "imageHint": "indian gamer portrait"
     },
     {
       "id": "team-member-2",
-      "description": "Team Director profile",
-      "imageUrl": "https://picsum.photos/seed/team2/300/400",
-      "imageHint": "gamer portrait"
+      "description": "Assault Expert",
+      "imageUrl": "https://picsum.photos/seed/bgmi-p2/300/400",
+      "imageHint": "mobile gamer portrait"
     },
     {
       "id": "team-member-3",
-      "description": "Co-Director profile",
-      "imageUrl": "https://picsum.photos/seed/team3/300/400",
-      "imageHint": "woman gamer portrait"
+      "description": "Sniper Specialist",
+      "imageUrl": "https://picsum.photos/seed/bgmi-p3/300/400",
+      "imageHint": "esports pro portrait"
     },
     {
       "id": "gallery-scrim-1",
-      "description": "High-intensity scrim action 1",
-      "imageUrl": "https://picsum.photos/seed/scrim1/800/600",
-      "imageHint": "esports gameplay screenshot"
+      "description": "Chicken Dinner Victory",
+      "imageUrl": "https://picsum.photos/seed/bgmi-sc1/800/600",
+      "imageHint": "bgmi chicken dinner screen"
     },
     {
       "id": "gallery-scrim-2",
-      "description": "Tactical coordination in scrim 2",
-      "imageUrl": "https://picsum.photos/seed/scrim2/800/600",
-      "imageHint": "gaming team battle"
+      "description": "Bridge Block Action",
+      "imageUrl": "https://picsum.photos/seed/bgmi-sc2/800/600",
+      "imageHint": "bgmi gameplay bridge fight"
     },
     {
       "id": "gallery-scrim-3",
-      "description": "Victory screen from daily scrims",
-      "imageUrl": "https://picsum.photos/seed/scrim3/800/600",
-      "imageHint": "game win screen"
+      "description": "Drop Zone Chaos",
+      "imageUrl": "https://picsum.photos/seed/bgmi-sc3/800/600",
+      "imageHint": "bgmi pochinki drop"
     },
     {
       "id": "gallery-scrim-4",
-      "description": "Scrim analysis board",
-      "imageUrl": "https://picsum.photos/seed/scrim4/800/600",
-      "imageHint": "esports tactics board"
+      "description": "Tactical Rotation",
+      "imageUrl": "https://picsum.photos/seed/bgmi-sc4/800/600",
+      "imageHint": "bgmi jeep rotation erangel"
     },
     {
       "id": "gallery-scrim-5",
-      "description": "Player pov during scrim",
-      "imageUrl": "https://picsum.photos/seed/scrim5/800/600",
-      "imageHint": "first person shooter pov"
+      "description": "Final Circle Survival",
+      "imageUrl": "https://picsum.photos/seed/bgmi-sc5/800/600",
+      "imageHint": "bgmi final circle"
     },
     {
       "id": "gallery-scrim-6",
-      "description": "Late game team fight",
-      "imageUrl": "https://picsum.photos/seed/scrim6/800/600",
-      "imageHint": "gaming explosion action"
+      "description": "Squad Wipe Moment",
+      "imageUrl": "https://picsum.photos/seed/bgmi-sc6/800/600",
+      "imageHint": "bgmi squad combat"
     },
     {
-      "id": "sponsor-redbull",
-      "description": "Red Bull logo placeholder",
-      "imageUrl": "https://picsum.photos/seed/sponsor1/200/100",
-      "imageHint": "red bull logo"
-    },
-    {
-      "id": "sponsor-monster",
-      "description": "Monster energy logo placeholder",
-      "imageUrl": "https://picsum.photos/seed/sponsor2/200/100",
-      "imageHint": "monster energy logo"
+      "id": "sponsor-krafton",
+      "description": "Krafton logo",
+      "imageUrl": "https://picsum.photos/seed/sponsor-k/200/100",
+      "imageHint": "krafton logo"
     }
   ]
 }

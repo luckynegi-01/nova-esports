@@ -32,62 +32,75 @@ export const Navbar = () => {
 
   return (
     <nav className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-8",
+      "fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6 md:px-12",
       scrolled 
-        ? "bg-black/90 backdrop-blur-xl border-b border-primary/30 py-4" 
-        : "bg-black/20 backdrop-blur-md border-b border-white/5 py-8"
+        ? "bg-black/90 backdrop-blur-2xl border-b border-primary/30 py-4 shadow-[0_10px_30px_rgba(0,0,0,0.5)]" 
+        : "bg-transparent py-8"
     )}>
-      <div className="max-w-7xl mx-auto flex items-center justify-between lg:justify-center lg:gap-16">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-3 group shrink-0">
-          <div className="w-10 h-10 rounded-full border-2 border-primary flex items-center justify-center font-headline font-black text-lg text-white shadow-[0_0_15px_rgba(168,85,247,0.5)] group-hover:bg-primary transition-all duration-300">
+      <div className="max-w-[1800px] mx-auto flex items-center justify-between relative">
+        {/* Left: Logo */}
+        <Link href="/" className="flex items-center gap-4 group shrink-0 relative z-10">
+          <div className="w-12 h-12 rounded-xl border-2 border-primary flex items-center justify-center font-headline font-black text-2xl text-white shadow-[0_0_20px_rgba(168,85,247,0.4)] group-hover:bg-primary group-hover:scale-110 transition-all duration-500 bg-black/40 backdrop-blur-sm">
             e
           </div>
           <div className="flex flex-col">
-            <span className="text-sm font-headline font-black tracking-widest italic text-white uppercase leading-none">
+            <span className="text-xl font-headline font-black tracking-[0.2em] italic text-white uppercase leading-none">
               E-SPOT
             </span>
-            <span className="text-[8px] tracking-[0.4em] text-primary font-bold uppercase">FORCE ELITE</span>
+            <span className="text-[10px] tracking-[0.5em] text-primary font-bold uppercase mt-1">FORCE ELITE</span>
           </div>
         </Link>
 
-        {/* Desktop Links - Centered */}
-        <div className="hidden lg:flex items-center gap-10">
+        {/* Center: Desktop Links */}
+        <div className="hidden lg:flex items-center gap-12 absolute left-1/2 -translate-x-1/2 bg-white/5 backdrop-blur-md px-10 py-3 rounded-full border border-white/10 shadow-xl">
           {navLinks.map((link) => (
             <Link 
               key={link.name} 
               href={link.href}
-              className="text-[11px] font-headline font-black tracking-[0.25em] text-white/80 hover:text-primary transition-all uppercase relative group/link py-1"
+              className="text-[12px] font-headline font-black tracking-[0.3em] text-white/70 hover:text-primary transition-all uppercase relative group/link"
             >
               {link.name}
-              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-primary scale-x-0 group-hover/link:scale-x-100 transition-transform origin-right group-hover/link:origin-left" />
+              <span className="absolute -bottom-1 left-0 w-full h-[2px] bg-primary scale-x-0 group-hover/link:scale-x-100 transition-transform origin-right group-hover/link:origin-left" />
             </Link>
           ))}
         </div>
 
-        {/* Mobile Toggle */}
-        <div className="lg:hidden">
-          <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-white hover:bg-primary/20 h-10 w-10">
-                <Menu className="w-6 h-6" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="bg-black/95 border-l border-primary/20 p-0 w-[280px]">
-              <div className="flex flex-col h-full pt-20 px-10 gap-8">
-                {navLinks.map((link) => (
-                  <Link 
-                    key={link.name} 
-                    href={link.href}
-                    onClick={() => setIsOpen(false)}
-                    className="text-lg font-headline font-black italic tracking-[0.15em] text-white/70 hover:text-primary transition-all uppercase"
-                  >
-                    {link.name}
-                  </Link>
-                ))}
-              </div>
-            </SheetContent>
-          </Sheet>
+        {/* Right: Actions (Register & Mobile Toggle) */}
+        <div className="flex items-center gap-6 relative z-10">
+          <Button 
+            variant="outline" 
+            className="hidden md:flex rounded-none border-primary/50 hover:bg-primary hover:text-white transition-all px-8 py-6 italic font-black text-sm tracking-[0.2em] bg-transparent group overflow-hidden relative"
+          >
+            <span className="relative z-10">REGISTER HERE</span>
+            <div className="absolute inset-0 bg-primary translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0" />
+          </Button>
+
+          <div className="lg:hidden">
+            <Sheet open={isOpen} onOpenChange={setIsOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="text-white hover:bg-primary/20 h-12 w-12 border border-white/10 rounded-xl">
+                  <Menu className="w-7 h-7" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="bg-black/98 border-l border-primary/30 p-0 w-[300px] backdrop-blur-xl">
+                <div className="flex flex-col h-full pt-24 px-10 gap-10">
+                  {navLinks.map((link) => (
+                    <Link 
+                      key={link.name} 
+                      href={link.href}
+                      onClick={() => setIsOpen(false)}
+                      className="text-2xl font-headline font-black italic tracking-[0.2em] text-white/80 hover:text-primary transition-all uppercase"
+                    >
+                      {link.name}
+                    </Link>
+                  ))}
+                  <Button className="mt-4 rounded-none h-14 bg-primary font-black italic tracking-widest text-lg">
+                    REGISTER
+                  </Button>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </div>
     </nav>

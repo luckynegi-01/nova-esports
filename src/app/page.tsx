@@ -22,9 +22,6 @@ import {
   Twitter,
   Youtube,
   Disc as Discord,
-  Mail,
-  Phone,
-  MapPin,
   ExternalLink
 } from 'lucide-react'
 import { CyberneticBackground } from '@/components/CyberneticBackground'
@@ -36,14 +33,14 @@ export default function Home() {
       <Navbar />
 
       {/* HERO SECTION */}
-      <section id="home" className="relative min-h-screen flex flex-col items-center justify-center pt-32 px-6 overflow-hidden">
+      <section id="home" className="relative min-h-screen flex flex-col items-center justify-center pt-40 px-6 overflow-hidden">
         {/* Centered Typography layout */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col md:flex-row items-center gap-12 w-full max-w-7xl z-10">
           <div className="flex-1 text-center md:text-right">
              <h1 className="heading-xl text-white">NOVA</h1>
              <p className="text-[10px] tracking-[0.5em] text-muted-foreground mt-2 uppercase">Innovate. Inspire.</p>
           </div>
-          <div className="flex-none scale-110">
+          <div className="flex-none scale-125">
              <Hero3DLogo />
           </div>
           <div className="flex-1 text-center md:text-left">
@@ -53,9 +50,9 @@ export default function Home() {
         </div>
 
         {/* Soldier Silhouette Mockup in background */}
-        <div className="relative z-0 mt-80 w-full max-w-5xl h-[300px] flex items-end justify-center gap-4">
+        <div className="relative z-0 mt-80 w-full max-w-5xl h-[350px] flex items-end justify-center gap-4">
            {[1, 2, 3, 4].map((i) => (
-             <div key={i} className="relative w-40 h-64 grayscale contrast-125 opacity-20 hover:opacity-100 hover:grayscale-0 transition-all duration-500 cursor-pointer">
+             <div key={i} className="relative w-48 h-72 grayscale contrast-125 opacity-20 hover:opacity-100 hover:grayscale-0 transition-all duration-700 cursor-pointer hover:scale-105">
                 <Image 
                   src={PlaceHolderImages.find(img => img.id === 'about-soldier')?.imageUrl || ''}
                   alt="character"
@@ -67,9 +64,9 @@ export default function Home() {
            ))}
         </div>
 
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-           <p className="text-[10px] font-headline font-bold tracking-[0.5em] text-muted-foreground uppercase italic">E-Spot Organisation</p>
-           <ChevronDown className="animate-bounce text-primary" />
+        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4">
+           <p className="text-[12px] font-headline font-bold tracking-[0.6em] text-white/50 uppercase italic">EST. 2024 • GLOBAL ELITE</p>
+           <ChevronDown className="animate-bounce text-primary w-8 h-8" />
         </div>
       </section>
 

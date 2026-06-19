@@ -49,7 +49,7 @@ export const Navbar = () => {
           </div>
         </Link>
 
-        {/* Desktop Links - Using Div Flexbox */}
+        {/* Desktop Links - Using Div Flexbox instead of UL */}
         <div className="hidden lg:flex items-center gap-5">
           {navLinks.map((link) => (
             <Link 

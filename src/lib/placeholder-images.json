@@ -37,22 +37,40 @@
       "imageHint": "woman gamer portrait"
     },
     {
-      "id": "gallery-1",
-      "description": "Esports event 1",
-      "imageUrl": "https://picsum.photos/seed/gal1/600/400",
-      "imageHint": "esports tournament stage"
+      "id": "gallery-scrim-1",
+      "description": "High-intensity scrim action 1",
+      "imageUrl": "https://picsum.photos/seed/scrim1/800/600",
+      "imageHint": "esports gameplay screenshot"
     },
     {
-      "id": "gallery-2",
-      "description": "Esports event 2",
-      "imageUrl": "https://picsum.photos/seed/gal2/600/400",
-      "imageHint": "gaming team cheering"
+      "id": "gallery-scrim-2",
+      "description": "Tactical coordination in scrim 2",
+      "imageUrl": "https://picsum.photos/seed/scrim2/800/600",
+      "imageHint": "gaming team battle"
     },
     {
-      "id": "gallery-3",
-      "description": "Esports event 3",
-      "imageUrl": "https://picsum.photos/seed/gal3/600/400",
-      "imageHint": "esports trophy"
+      "id": "gallery-scrim-3",
+      "description": "Victory screen from daily scrims",
+      "imageUrl": "https://picsum.photos/seed/scrim3/800/600",
+      "imageHint": "game win screen"
+    },
+    {
+      "id": "gallery-scrim-4",
+      "description": "Scrim analysis board",
+      "imageUrl": "https://picsum.photos/seed/scrim4/800/600",
+      "imageHint": "esports tactics board"
+    },
+    {
+      "id": "gallery-scrim-5",
+      "description": "Player pov during scrim",
+      "imageUrl": "https://picsum.photos/seed/scrim5/800/600",
+      "imageHint": "first person shooter pov"
+    },
+    {
+      "id": "gallery-scrim-6",
+      "description": "Late game team fight",
+      "imageUrl": "https://picsum.photos/seed/scrim6/800/600",
+      "imageHint": "gaming explosion action"
     },
     {
       "id": "sponsor-redbull",

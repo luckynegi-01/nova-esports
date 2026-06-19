@@ -1,3 +1,4 @@
+
 "use client"
 
 import React from 'react'
@@ -11,20 +12,17 @@ import {
   Users, 
   Globe, 
   ChevronDown, 
-  Sword, 
-  Target, 
-  Medal, 
-  Star,
+  ExternalLink,
+  Zap,
   Instagram,
   Twitter,
   Youtube,
-  Disc as Discord,
-  ExternalLink,
-  Zap
+  Disc as Discord
 } from 'lucide-react'
 import { CyberneticBackground } from '@/components/CyberneticBackground'
 import { MatchDashboard } from '@/components/MatchDashboard'
 import { QualifiedTeams } from '@/components/QualifiedTeams'
+import { ScrimsGallery } from '@/components/ScrimsGallery'
 import Image from 'next/image'
 
 export default function Home() {
@@ -128,6 +126,11 @@ export default function Home() {
 
          {/* Qualified Teams Section */}
          <QualifiedTeams />
+      </section>
+
+      {/* GALLERY SECTION */}
+      <section id="gallery" className="section-container bg-white/[0.02]">
+         <ScrimsGallery />
       </section>
 
       {/* FOOTER */}

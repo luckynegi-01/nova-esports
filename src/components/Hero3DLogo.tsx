@@ -3,9 +3,12 @@
 
 import React, { useEffect, useRef } from 'react'
 import * as THREE from 'three'
+import Image from 'next/image'
+import { PlaceHolderImages } from '@/lib/placeholder-images'
 
 export const Hero3DLogo = () => {
   const containerRef = useRef<HTMLDivElement>(null)
+  const logoImage = PlaceHolderImages.find(img => img.id === 'brand-logo')
 
   useEffect(() => {
     if (!containerRef.current) return
@@ -71,7 +74,9 @@ export const Hero3DLogo = () => {
     animate()
 
     return () => {
-      containerRef.current?.removeChild(renderer.domElement)
+      if (containerRef.current && renderer.domElement) {
+        containerRef.current.removeChild(renderer.domElement)
+      }
     }
   }, [])
 
@@ -79,10 +84,19 @@ export const Hero3DLogo = () => {
     <div className="relative flex items-center justify-center">
       <div ref={containerRef} className="relative z-10" />
       
-      {/* 2D Overlay for the 'NF' branding */}
+      {/* 2D Overlay for the Branding */}
       <div className="absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none">
-        <span className="text-8xl font-headline font-black text-white italic -mt-8">NF</span>
-        <span className="text-xl font-headline font-bold text-white tracking-[0.4em] uppercase -mt-4">NOVA FORGE</span>
+        <div className="relative w-32 h-32 mb-2 animate-pulse">
+          <Image 
+            src={logoImage?.imageUrl || ''} 
+            alt="Nova Forge Logo" 
+            fill 
+            className="object-contain" 
+          />
+        </div>
+        <div className="flex flex-col items-center">
+          <span className="text-xs font-headline font-black text-primary tracking-[0.5em] uppercase">OFFICIAL LOGO</span>
+        </div>
       </div>
 
       {/* Background Glow */}

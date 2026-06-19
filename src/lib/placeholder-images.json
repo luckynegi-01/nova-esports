@@ -19,6 +19,12 @@
       "imageHint": "bgmi character ghillie suit"
     },
     {
+      "id": "erangel-tactical-map",
+      "description": "Erangel Full Map Tactical View",
+      "imageUrl": "https://picsum.photos/seed/erangelmap/1200/800",
+      "imageHint": "erangel map bgmi tactical"
+    },
+    {
       "id": "team-member-1",
       "description": "Squad Leader",
       "imageUrl": "https://picsum.photos/seed/bgmi-p1/300/400",

@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/button'
 import { 
   Trophy, 
   Users, 
-  Globe, 
   ChevronDown, 
   ExternalLink,
   Zap,
@@ -131,14 +130,38 @@ export default function Home() {
                </div>
             </div>
          </div>
+      </section>
 
-         {/* Qualified Teams Section */}
+      {/* TEAMS SECTION */}
+      <section id="teams" className="section-container">
          <QualifiedTeams />
       </section>
 
       {/* GALLERY SECTION */}
       <section id="gallery" className="section-container bg-white/[0.02]">
          <ScrimsGallery />
+      </section>
+
+      {/* SPONSORS SECTION */}
+      <section id="sponsors" className="section-container border-y border-white/5 bg-black/40">
+        <div className="text-center mb-12">
+          <Badge variant="outline" className="border-primary text-primary mb-4 italic font-black uppercase px-4 py-1">ALLIES</Badge>
+          <h2 className="heading-lg text-4xl">OFFICIAL <span className="text-primary">PARTNERS</span></h2>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-12 opacity-50 hover:opacity-100 transition-opacity">
+          {[1, 2, 3, 4, 5].map((i) => (
+            <div key={i} className="grayscale hover:grayscale-0 transition-all cursor-pointer">
+              <Image 
+                src={PlaceHolderImages.find(img => img.id === 'sponsor-krafton')?.imageUrl || ''} 
+                alt="Sponsor" 
+                width={150} 
+                height={75} 
+                className="object-contain"
+                data-ai-hint="company logo"
+              />
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* CONTACT SECTION */}

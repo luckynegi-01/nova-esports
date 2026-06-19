@@ -8,9 +8,13 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
 
 const navLinks = [
-  { name: 'HOME', href: '/' },
-  { name: 'SCRIMS', href: '/scrims' },
-  { name: 'REGISTER', href: '/register' },
+  { name: 'HOME', href: '/#home' },
+  { name: 'ABOUT', href: '/#about' },
+  { name: 'EVENT', href: '/#events' },
+  { name: 'TEAM', href: '/#teams' },
+  { name: 'GALLERY', href: '/#gallery' },
+  { name: 'SPONSORS', href: '/#sponsors' },
+  { name: 'CONTACT', href: '/#contact' },
 ]
 
 export const Navbar = () => {
@@ -29,8 +33,8 @@ export const Navbar = () => {
     <nav className={cn(
       "fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6 md:px-12",
       scrolled 
-        ? "bg-black/90 backdrop-blur-2xl border-b border-primary/30 py-4" 
-        : "bg-transparent py-8"
+        ? "bg-black/90 backdrop-blur-2xl border-b border-primary/30 py-6" 
+        : "bg-transparent py-10"
     )}>
       <div className="max-w-[1800px] mx-auto flex items-center justify-between">
         {/* Left: Logo */}
@@ -47,12 +51,12 @@ export const Navbar = () => {
         </Link>
 
         {/* Center: Desktop Links */}
-        <div className="hidden lg:flex items-center gap-12 bg-white/5 backdrop-blur-md px-12 py-4 rounded-full border border-white/10">
+        <div className="hidden lg:flex items-center gap-8 bg-white/5 backdrop-blur-md px-10 py-5 rounded-full border border-white/10">
           {navLinks.map((link) => (
             <Link 
               key={link.name} 
               href={link.href}
-              className="text-[13px] font-headline font-black tracking-[0.3em] text-white/70 hover:text-primary transition-all uppercase relative group/link"
+              className="text-[12px] font-headline font-black tracking-[0.2em] text-white/70 hover:text-primary transition-all uppercase relative group/link"
             >
               {link.name}
               <span className="absolute -bottom-1 left-0 w-full h-[2px] bg-primary scale-x-0 group-hover/link:scale-x-100 transition-transform" />
@@ -64,9 +68,9 @@ export const Navbar = () => {
         <div className="flex items-center gap-6">
           <Link href="/register">
             <Button 
-              className="hidden md:flex rounded-xl bg-primary hover:bg-primary/80 text-black transition-all px-10 py-7 italic font-black text-base tracking-[0.2em] shadow-[0_0_20px_rgba(255,184,0,0.4)]"
+              className="hidden md:flex rounded-xl bg-primary hover:bg-primary/80 text-black transition-all px-10 py-8 italic font-black text-base tracking-[0.2em] shadow-[0_0_20px_rgba(255,184,0,0.4)]"
             >
-              REGISTER SQUAD
+              REGISTER HERE
             </Button>
           </Link>
 
@@ -79,13 +83,13 @@ export const Navbar = () => {
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="bg-black/95 border-l border-primary/30 p-10 w-[300px]">
-                <div className="flex flex-col gap-8 mt-16">
+                <div className="flex flex-col gap-6 mt-16">
                   {navLinks.map((link) => (
                     <Link 
                       key={link.name} 
                       href={link.href}
                       onClick={() => setIsOpen(false)}
-                      className="text-2xl font-headline font-black italic tracking-[0.2em] text-white/80 hover:text-primary transition-all uppercase"
+                      className="text-xl font-headline font-black italic tracking-[0.2em] text-white/80 hover:text-primary transition-all uppercase"
                     >
                       {link.name}
                     </Link>

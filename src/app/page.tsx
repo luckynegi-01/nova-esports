@@ -4,7 +4,6 @@
 import React from 'react'
 import Image from 'next/image'
 import { Navbar } from '@/components/Navbar'
-import { SocialSidebar } from '@/components/SocialSidebar'
 import { Hero3DLogo } from '@/components/Hero3DLogo'
 import { PlaceHolderImages } from '@/lib/placeholder-images'
 import { Badge } from '@/components/ui/badge'
@@ -22,6 +21,7 @@ import {
   Instagram,
   Twitter,
   Youtube,
+  Disc as Discord,
   Mail,
   Phone,
   MapPin,
@@ -34,7 +34,6 @@ export default function Home() {
     <main className="min-h-screen bg-black overflow-x-hidden">
       <CyberneticBackground />
       <Navbar />
-      <SocialSidebar />
 
       {/* HERO SECTION */}
       <section id="home" className="relative min-h-screen flex flex-col items-center justify-center pt-20 px-6 overflow-hidden">
@@ -248,11 +247,6 @@ export default function Home() {
                            <p className="font-headline font-bold text-sm tracking-widest">New Delhi, India</p>
                         </div>
                      </div>
-                     <div className="flex gap-4">
-                        <Instagram className="text-muted-foreground hover:text-primary transition-colors cursor-pointer" />
-                        <Twitter className="text-muted-foreground hover:text-primary transition-colors cursor-pointer" />
-                        <Youtube size={24} className="text-muted-foreground hover:text-primary transition-colors cursor-pointer" />
-                     </div>
                   </div>
                   
                   <div className="flex-1">
@@ -270,14 +264,34 @@ export default function Home() {
 
       {/* FOOTER */}
       <footer className="py-12 px-6 border-t border-white/5">
-         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-            <p className="text-[10px] text-muted-foreground tracking-[0.2em] font-black uppercase">© 2024 E-SPOT ORGANISATION. ALL RIGHTS RESERVED.</p>
-            <div className="flex items-center gap-8">
+         <div className="max-w-7xl mx-auto flex flex-col gap-10">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+               <p className="text-[10px] text-muted-foreground tracking-[0.2em] font-black uppercase">© 2024 E-SPOT ORGANISATION. ALL RIGHTS RESERVED.</p>
+               
+               {/* Consolidated Social Media Icons */}
+               <div className="flex items-center gap-4">
+                  <a href="#" className="w-10 h-10 glass-card rounded-xl flex items-center justify-center hover:bg-primary/20 hover:text-primary hover:neon-border transition-all">
+                     <Instagram size={18} />
+                  </a>
+                  <a href="#" className="w-10 h-10 glass-card rounded-xl flex items-center justify-center hover:bg-primary/20 hover:text-primary hover:neon-border transition-all">
+                     <Twitter size={18} />
+                  </a>
+                  <a href="#" className="w-10 h-10 glass-card rounded-xl flex items-center justify-center hover:bg-primary/20 hover:text-primary hover:neon-border transition-all">
+                     <Youtube size={18} />
+                  </a>
+                  <a href="#" className="w-10 h-10 glass-card rounded-xl flex items-center justify-center hover:bg-primary/20 hover:text-primary hover:neon-border transition-all">
+                     <Discord size={18} />
+                  </a>
+               </div>
+
+               <p className="text-[10px] text-muted-foreground tracking-[0.2em] font-black uppercase flex items-center gap-2">
+                  DESIGNED FOR LEGENDS <ExternalLink size={10} />
+               </p>
+            </div>
+            
+            <div className="flex items-center justify-center pt-8 border-t border-white/5">
                <p className="text-[10px] text-muted-foreground tracking-[0.3em] font-black uppercase italic">INNOVATE. INSPIRE. IMPACT.</p>
             </div>
-            <p className="text-[10px] text-muted-foreground tracking-[0.2em] font-black uppercase flex items-center gap-2">
-               DESIGNED FOR LEGENDS <ExternalLink size={10} />
-            </p>
          </div>
       </footer>
     </main>

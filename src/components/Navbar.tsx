@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { Menu, X } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
@@ -50,7 +50,7 @@ export const Navbar = () => {
         </Link>
 
         {/* Desktop Links - Using Div Flexbox (No UL/LI) */}
-        <div className="hidden lg:flex items-center gap-5">
+        <div className="hidden lg:flex items-center gap-6">
           {navLinks.map((link) => (
             <Link 
               key={link.name} 
@@ -61,9 +61,6 @@ export const Navbar = () => {
               <span className="absolute bottom-0 left-0 w-full h-[1px] bg-primary scale-x-0 group-hover/link:scale-x-100 transition-transform origin-right group-hover/link:origin-left" />
             </Link>
           ))}
-          <Button variant="outline" size="sm" className="rounded-none border-primary/50 hover:bg-primary hover:text-white transition-all px-3 italic font-black text-[8px] h-7 uppercase tracking-widest bg-transparent ml-2">
-            JOIN NOW
-          </Button>
         </div>
 
         {/* Mobile Toggle */}

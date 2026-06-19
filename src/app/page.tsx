@@ -49,21 +49,6 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Soldier Silhouette Mockup in background */}
-        <div className="relative z-0 mt-80 w-full max-w-5xl h-[350px] flex items-end justify-center gap-4">
-           {[1, 2, 3, 4].map((i) => (
-             <div key={i} className="relative w-48 h-72 grayscale contrast-125 opacity-20 hover:opacity-100 hover:grayscale-0 transition-all duration-700 cursor-pointer hover:scale-105">
-                <Image 
-                  src={PlaceHolderImages.find(img => img.id === 'about-soldier')?.imageUrl || ''}
-                  alt="character"
-                  fill
-                  className="object-contain object-bottom"
-                  data-ai-hint="esports soldier silhouette"
-                />
-             </div>
-           ))}
-        </div>
-
         <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4">
            <p className="text-[12px] font-headline font-bold tracking-[0.6em] text-white/50 uppercase italic">EST. 2024 • GLOBAL ELITE</p>
            <ChevronDown className="animate-bounce text-primary w-8 h-8" />

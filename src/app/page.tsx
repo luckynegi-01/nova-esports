@@ -1,3 +1,4 @@
+
 "use client"
 
 import React from 'react'
@@ -41,6 +42,8 @@ export default function Home() {
     ]
   }
 
+  const brandLogo = PlaceHolderImages.find(img => img.id === 'brand-logo')
+
   return (
     <main className="min-h-screen bg-black overflow-x-hidden">
       <CyberneticBackground />
@@ -50,14 +53,14 @@ export default function Home() {
       <section id="home" className="relative min-h-screen flex flex-col items-center justify-center pt-40 px-6 overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col md:flex-row items-center gap-12 w-full max-w-7xl z-10">
           <div className="flex-1 text-center md:text-right">
-             <h1 className="heading-xl text-white">BATTLE</h1>
+             <h1 className="heading-xl text-white">NOVA</h1>
              <p className="text-[10px] tracking-[0.5em] text-primary mt-2 uppercase font-black">MOBILE INDIA</p>
           </div>
           <div className="flex-none scale-125">
              <Hero3DLogo />
           </div>
           <div className="flex-1 text-center md:text-left">
-             <h1 className="heading-xl text-white">GROUNDS</h1>
+             <h1 className="heading-xl text-white">FORGE</h1>
              <p className="text-[10px] tracking-[0.5em] text-primary mt-2 uppercase font-black">PRO SERIES</p>
           </div>
         </div>
@@ -77,7 +80,7 @@ export default function Home() {
               <h2 className="heading-lg">BEYOND THE <span className="text-primary">DROP ZONE</span></h2>
             </div>
             <p className="text-muted-foreground leading-relaxed text-lg">
-              Battlegrounds Mobile India Pro Series is the pinnacle of tactical combat. We provide a professional platform for the finest Indian squads to transition from Tier-3 underdogs to Tier-1 legends. Experience the thrill of Erangel, the chaos of Pochinki, and the glory of the Winner Winner Chicken Dinner.
+              Nova Forge Esports Pro Series is the pinnacle of tactical combat. We provide a professional platform for the finest Indian squads to transition from Tier-3 underdogs to Tier-1 legends. Experience the thrill of Erangel, the chaos of Pochinki, and the glory of the Winner Winner Chicken Dinner.
             </p>
             <Link href="/register">
               <Button variant="outline" className="rounded-none border-primary/50 hover:bg-primary transition-all px-8 py-6 italic font-black text-lg">ENLIST SQUAD</Button>
@@ -228,9 +231,14 @@ export default function Home() {
       <footer className="py-20 px-6 border-t border-white/5 bg-black/50 backdrop-blur-sm">
          <div className="max-w-7xl mx-auto flex flex-col gap-16">
             <div className="flex flex-col md:flex-row items-center justify-between gap-12">
-               <div className="flex flex-col items-center md:items-start gap-2">
-                  <p className="text-[12px] text-white tracking-[0.4em] font-black uppercase">BGMI PRO SERIES</p>
-                  <p className="text-[10px] text-muted-foreground tracking-[0.2em] font-medium uppercase">© 2024. KRAFTON INSPIRED.</p>
+               <div className="flex items-center gap-4">
+                  <div className="relative w-12 h-12 rounded-xl border border-primary/30 overflow-hidden">
+                     <Image src={brandLogo?.imageUrl || ''} alt="NF Logo" fill className="object-contain p-1" />
+                  </div>
+                  <div className="flex flex-col items-center md:items-start gap-1">
+                    <p className="text-[12px] text-white tracking-[0.4em] font-black uppercase">NOVA FORGE ESPORTS</p>
+                    <p className="text-[10px] text-muted-foreground tracking-[0.2em] font-medium uppercase">© 2024. KRAFTON INSPIRED.</p>
+                  </div>
                </div>
                
                <div className="flex items-center gap-6">
@@ -249,7 +257,7 @@ export default function Home() {
                </div>
 
                <p className="text-[10px] text-muted-foreground tracking-[0.3em] font-black uppercase flex items-center gap-3">
-                  MADE FOR THE BATTLEGROUNDS <ExternalLink size={12} className="text-primary" />
+                  MADE BY THE BATTLEGROUNDS ELITE <ExternalLink size={12} className="text-primary" />
                </p>
             </div>
             

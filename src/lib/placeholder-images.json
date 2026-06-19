@@ -1,6 +1,12 @@
 {
   "placeholderImages": [
     {
+      "id": "brand-logo",
+      "description": "Nova Forge Esports Official Logo",
+      "imageUrl": "https://picsum.photos/seed/nova-logo/200/200",
+      "imageHint": "esports team logo hexagon"
+    },
+    {
       "id": "hero-soldier-left",
       "description": "BGMI character in lvl 3 gear",
       "imageUrl": "https://picsum.photos/seed/bgmi-soldier1/800/1000",

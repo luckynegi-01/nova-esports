@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useEffect, useRef } from 'react'
@@ -21,32 +22,33 @@ export const Hero3DLogo = () => {
     // Main Logo Disk
     const logoGroup = new THREE.Group()
     
-    const cylinderGeo = new THREE.CylinderGeometry(1.5, 1.5, 0.2, 64)
-    const cylinderMat = new THREE.MeshPhongMaterial({ 
+    // Hexagonal Geometry for the Nova Forge feel
+    const hexGeo = new THREE.CylinderGeometry(1.5, 1.5, 0.2, 6)
+    const hexMat = new THREE.MeshPhongMaterial({ 
       color: 0x111111,
       emissive: 0x000000,
       shininess: 100
     })
-    const logoDisk = new THREE.Mesh(cylinderGeo, cylinderMat)
-    logoDisk.rotation.x = Math.PI / 2
-    logoGroup.add(logoDisk)
+    const logoHex = new THREE.Mesh(hexGeo, hexMat)
+    logoHex.rotation.x = Math.PI / 2
+    logoGroup.add(logoHex)
 
-    // Inner Glow
-    const torusGeo = new THREE.TorusGeometry(1.6, 0.05, 16, 100)
-    const torusMat = new THREE.MeshBasicMaterial({ color: 0xA855F7 })
+    // Inner Glow Ring
+    const torusGeo = new THREE.TorusGeometry(1.6, 0.05, 16, 6)
+    const torusMat = new THREE.MeshBasicMaterial({ color: 0xFFB800 })
     const glowRing = new THREE.Mesh(torusGeo, torusMat)
     logoGroup.add(glowRing)
 
     // External Halo
     const haloGeo = new THREE.TorusGeometry(2, 0.01, 16, 100)
-    const haloMat = new THREE.MeshBasicMaterial({ color: 0xA855F7, transparent: true, opacity: 0.3 })
+    const haloMat = new THREE.MeshBasicMaterial({ color: 0xFFB800, transparent: true, opacity: 0.3 })
     const halo = new THREE.Mesh(haloGeo, haloMat)
     logoGroup.add(halo)
 
     scene.add(logoGroup)
 
     // Lights
-    const light = new THREE.PointLight(0xA855F7, 5, 100)
+    const light = new THREE.PointLight(0xFFB800, 5, 100)
     light.position.set(2, 2, 5)
     scene.add(light)
     scene.add(new THREE.AmbientLight(0xffffff, 0.5))
@@ -77,10 +79,10 @@ export const Hero3DLogo = () => {
     <div className="relative flex items-center justify-center">
       <div ref={containerRef} className="relative z-10" />
       
-      {/* 2D Overlay for the 'e' and 'spot' text */}
+      {/* 2D Overlay for the 'NF' branding */}
       <div className="absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none">
-        <span className="text-8xl font-headline font-black text-white italic -mt-8">e</span>
-        <span className="text-xl font-headline font-bold text-white tracking-[0.4em] uppercase -mt-4">spot</span>
+        <span className="text-8xl font-headline font-black text-white italic -mt-8">NF</span>
+        <span className="text-xl font-headline font-bold text-white tracking-[0.4em] uppercase -mt-4">NOVA FORGE</span>
       </div>
 
       {/* Background Glow */}

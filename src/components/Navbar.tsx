@@ -1,11 +1,14 @@
+
 "use client"
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
+import { PlaceHolderImages } from '@/lib/placeholder-images'
 
 const navLinks = [
   { name: 'HOME', href: '/#home' },
@@ -20,6 +23,7 @@ const navLinks = [
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
+  const logoImage = PlaceHolderImages.find(img => img.id === 'brand-logo')
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,12 +43,18 @@ export const Navbar = () => {
       <div className="max-w-[1800px] mx-auto flex items-center justify-between">
         {/* Left: Logo */}
         <Link href="/" className="flex items-center gap-4 group">
-          <div className="w-14 h-14 rounded-2xl border-2 border-primary flex items-center justify-center font-headline font-black text-3xl text-primary shadow-[0_0_20px_rgba(255,184,0,0.3)] group-hover:bg-primary group-hover:text-black transition-all bg-black/40">
-            B
+          <div className="relative w-14 h-14 rounded-2xl border-2 border-primary flex items-center justify-center overflow-hidden bg-black/40 shadow-[0_0_20px_rgba(255,184,0,0.3)] group-hover:bg-primary/10 transition-all">
+            <Image 
+              src={logoImage?.imageUrl || ''} 
+              alt="Nova Forge Logo" 
+              fill 
+              className="object-contain p-2"
+              data-ai-hint="esports logo NF hexagon"
+            />
           </div>
           <div className="flex flex-col">
             <span className="text-2xl font-headline font-black tracking-[0.2em] italic text-white uppercase leading-none">
-              BGMI
+              NOVA FORGE
             </span>
             <span className="text-[10px] tracking-[0.5em] text-primary font-bold uppercase mt-1">PRO SERIES</span>
           </div>

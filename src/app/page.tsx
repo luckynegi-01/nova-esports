@@ -29,6 +29,18 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 export default function Home() {
+  const sponsors = {
+    title: PlaceHolderImages.find(img => img.id === 'sponsor-krafton'),
+    associates: [
+      PlaceHolderImages.find(img => img.id === 'sponsor-iqoo'),
+      PlaceHolderImages.find(img => img.id === 'sponsor-redbull'),
+    ],
+    partners: [
+      PlaceHolderImages.find(img => img.id === 'sponsor-loco'),
+      PlaceHolderImages.find(img => img.id === 'sponsor-youtube'),
+    ]
+  }
+
   return (
     <main className="min-h-screen bg-black overflow-x-hidden">
       <CyberneticBackground />
@@ -144,23 +156,68 @@ export default function Home() {
 
       {/* SPONSORS SECTION */}
       <section id="sponsors" className="section-container border-y border-white/5 bg-black/40">
-        <div className="text-center mb-12">
+        <div className="text-center mb-16">
           <Badge variant="outline" className="border-primary text-primary mb-4 italic font-black uppercase px-4 py-1">ALLIES</Badge>
           <h2 className="heading-lg text-4xl">OFFICIAL <span className="text-primary">PARTNERS</span></h2>
+          <p className="text-[10px] text-muted-foreground uppercase tracking-[0.4em] mt-4">THE FORCES BEHIND THE BATTLEGROUNDS</p>
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-12 opacity-50 hover:opacity-100 transition-opacity">
-          {[1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="grayscale hover:grayscale-0 transition-all cursor-pointer">
-              <Image 
-                src={PlaceHolderImages.find(img => img.id === 'sponsor-krafton')?.imageUrl || ''} 
-                alt="Sponsor" 
-                width={150} 
-                height={75} 
-                className="object-contain"
-                data-ai-hint="company logo"
-              />
+
+        <div className="max-w-5xl mx-auto space-y-20">
+          {/* Tier 1: Title Partner */}
+          <div className="space-y-6">
+            <p className="text-center text-[9px] font-black uppercase tracking-[0.5em] text-primary/60 italic">TITLE PARTNER</p>
+            <div className="flex justify-center">
+              <div className="glass-card p-12 rounded-[2rem] border-primary/20 hover:neon-border transition-all cursor-pointer group relative overflow-hidden">
+                <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <Image 
+                  src={sponsors.title?.imageUrl || ''} 
+                  alt="Title Sponsor" 
+                  width={300} 
+                  height={150} 
+                  className="object-contain relative z-10 grayscale hover:grayscale-0 transition-all duration-500 scale-110"
+                  data-ai-hint="official krafton logo"
+                />
+              </div>
             </div>
-          ))}
+          </div>
+
+          {/* Tier 2: Associate Partners */}
+          <div className="space-y-6">
+             <p className="text-center text-[9px] font-black uppercase tracking-[0.5em] text-muted-foreground italic">ASSOCIATE PARTNERS</p>
+             <div className="flex flex-wrap items-center justify-center gap-8">
+               {sponsors.associates.map((sponsor, i) => (
+                 <div key={i} className="glass-card p-8 rounded-2xl border-white/5 hover:border-primary/30 transition-all cursor-pointer group">
+                    <Image 
+                      src={sponsor?.imageUrl || ''} 
+                      alt="Associate Sponsor" 
+                      width={200} 
+                      height={100} 
+                      className="object-contain grayscale group-hover:grayscale-0 transition-all duration-500"
+                      data-ai-hint="company logo"
+                    />
+                 </div>
+               ))}
+             </div>
+          </div>
+
+          {/* Tier 3: Media & Tech Partners */}
+          <div className="space-y-6">
+             <p className="text-center text-[9px] font-black uppercase tracking-[0.5em] text-muted-foreground italic">BROADCAST & TECH PARTNERS</p>
+             <div className="flex flex-wrap items-center justify-center gap-12 opacity-50 hover:opacity-100 transition-opacity">
+               {sponsors.partners.map((sponsor, i) => (
+                 <div key={i} className="cursor-pointer grayscale hover:grayscale-0 transition-all">
+                    <Image 
+                      src={sponsor?.imageUrl || ''} 
+                      alt="Partner" 
+                      width={150} 
+                      height={75} 
+                      className="object-contain"
+                      data-ai-hint="media logo"
+                    />
+                 </div>
+               ))}
+             </div>
+          </div>
         </div>
       </section>
 

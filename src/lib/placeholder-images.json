@@ -81,8 +81,32 @@
     {
       "id": "sponsor-krafton",
       "description": "Krafton logo",
-      "imageUrl": "https://picsum.photos/seed/sponsor-k/200/100",
+      "imageUrl": "https://picsum.photos/seed/sponsor-k/300/150",
       "imageHint": "krafton logo"
+    },
+    {
+      "id": "sponsor-iqoo",
+      "description": "iQOO Mobile logo",
+      "imageUrl": "https://picsum.photos/seed/sponsor-iq/300/150",
+      "imageHint": "smartphone logo"
+    },
+    {
+      "id": "sponsor-redbull",
+      "description": "Energy Drink Partner",
+      "imageUrl": "https://picsum.photos/seed/sponsor-rb/300/150",
+      "imageHint": "energy drink logo"
+    },
+    {
+      "id": "sponsor-loco",
+      "description": "Streaming Partner",
+      "imageUrl": "https://picsum.photos/seed/sponsor-lo/300/150",
+      "imageHint": "streaming platform logo"
+    },
+    {
+      "id": "sponsor-youtube",
+      "description": "Broadcast Partner",
+      "imageUrl": "https://picsum.photos/seed/sponsor-yt/300/150",
+      "imageHint": "youtube gaming logo"
     }
   ]
 }

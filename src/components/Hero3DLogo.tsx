@@ -26,25 +26,27 @@ export const Hero3DLogo = () => {
     const logoGroup = new THREE.Group()
     
     // Hexagonal Geometry for the Nova Forge feel
-    const hexGeo = new THREE.CylinderGeometry(1.5, 1.5, 0.2, 6)
+    const hexGeo = new THREE.CylinderGeometry(1.8, 1.8, 0.3, 6)
     const hexMat = new THREE.MeshPhongMaterial({ 
       color: 0x111111,
       emissive: 0x000000,
-      shininess: 100
+      shininess: 100,
+      transparent: true,
+      opacity: 0.9
     })
     const logoHex = new THREE.Mesh(hexGeo, hexMat)
     logoHex.rotation.x = Math.PI / 2
     logoGroup.add(logoHex)
 
-    // Inner Glow Ring
-    const torusGeo = new THREE.TorusGeometry(1.6, 0.05, 16, 6)
+    // Inner Glow Ring (NF Highlight)
+    const torusGeo = new THREE.TorusGeometry(1.9, 0.08, 16, 6)
     const torusMat = new THREE.MeshBasicMaterial({ color: 0xFFB800 })
     const glowRing = new THREE.Mesh(torusGeo, torusMat)
     logoGroup.add(glowRing)
 
     // External Halo
-    const haloGeo = new THREE.TorusGeometry(2, 0.01, 16, 100)
-    const haloMat = new THREE.MeshBasicMaterial({ color: 0xFFB800, transparent: true, opacity: 0.3 })
+    const haloGeo = new THREE.TorusGeometry(2.5, 0.01, 16, 100)
+    const haloMat = new THREE.MeshBasicMaterial({ color: 0xFFB800, transparent: true, opacity: 0.2 })
     const halo = new THREE.Mesh(haloGeo, haloMat)
     logoGroup.add(halo)
 
@@ -56,15 +58,15 @@ export const Hero3DLogo = () => {
     scene.add(light)
     scene.add(new THREE.AmbientLight(0xffffff, 0.5))
 
-    camera.position.z = 6
+    camera.position.z = 7
 
     const animate = () => {
       requestAnimationFrame(animate)
-      logoGroup.rotation.y += 0.01
+      logoGroup.rotation.y += 0.015
       logoGroup.rotation.z += 0.005
       
       const time = Date.now() * 0.001
-      logoGroup.position.y = Math.sin(time) * 0.1
+      logoGroup.position.y = Math.sin(time) * 0.15
       
       glowRing.scale.setScalar(1 + Math.sin(time * 2) * 0.05)
       
@@ -84,23 +86,20 @@ export const Hero3DLogo = () => {
     <div className="relative flex items-center justify-center">
       <div ref={containerRef} className="relative z-10" />
       
-      {/* 2D Overlay for the Branding */}
+      {/* 2D Overlay for the Branding - Centered on the 3D element */}
       <div className="absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none">
-        <div className="relative w-32 h-32 mb-2 animate-pulse">
+        <div className="relative w-40 h-40 md:w-56 md:h-56 animate-pulse">
           <Image 
             src={logoImage?.imageUrl || ''} 
             alt="Nova Forge Logo" 
             fill 
-            className="object-contain" 
+            className="object-contain drop-shadow-[0_0_30px_rgba(255,184,0,0.5)]" 
           />
-        </div>
-        <div className="flex flex-col items-center">
-          <span className="text-xs font-headline font-black text-primary tracking-[0.5em] uppercase">OFFICIAL LOGO</span>
         </div>
       </div>
 
       {/* Background Glow */}
-      <div className="absolute inset-0 bg-primary/20 blur-[100px] rounded-full scale-150 animate-pulse" />
+      <div className="absolute inset-0 bg-primary/20 blur-[120px] rounded-full scale-150 animate-pulse" />
     </div>
   )
 }

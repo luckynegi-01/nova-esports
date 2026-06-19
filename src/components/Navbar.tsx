@@ -37,13 +37,13 @@ export const Navbar = () => {
     <nav className={cn(
       "fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6 md:px-12",
       scrolled 
-        ? "bg-black/90 backdrop-blur-2xl border-b border-primary/30 py-6" 
-        : "bg-transparent py-10"
+        ? "bg-black/90 backdrop-blur-2xl border-b border-primary/30 py-4" 
+        : "bg-transparent py-8"
     )}>
       <div className="max-w-[1800px] mx-auto flex items-center justify-between">
         {/* Left: Logo */}
         <Link href="/" className="flex items-center gap-4 group">
-          <div className="relative w-14 h-14 rounded-2xl border-2 border-primary flex items-center justify-center overflow-hidden bg-black/40 shadow-[0_0_20px_rgba(255,184,0,0.3)] group-hover:bg-primary/10 transition-all">
+          <div className="relative w-12 h-12 md:w-16 md:h-16 rounded-2xl border-2 border-primary flex items-center justify-center overflow-hidden bg-black/40 shadow-[0_0_20px_rgba(255,184,0,0.3)] group-hover:bg-primary/10 transition-all">
             <Image 
               src={logoImage?.imageUrl || ''} 
               alt="Nova Forge Logo" 
@@ -53,10 +53,10 @@ export const Navbar = () => {
             />
           </div>
           <div className="flex flex-col">
-            <span className="text-2xl font-headline font-black tracking-[0.2em] italic text-white uppercase leading-none">
+            <span className="text-xl md:text-2xl font-headline font-black tracking-[0.2em] italic text-white uppercase leading-none">
               NOVA FORGE
             </span>
-            <span className="text-[10px] tracking-[0.5em] text-primary font-bold uppercase mt-1">PRO SERIES</span>
+            <span className="text-[8px] md:text-[10px] tracking-[0.5em] text-primary font-bold uppercase mt-1">PRO SERIES</span>
           </div>
         </Link>
 
@@ -80,7 +80,7 @@ export const Navbar = () => {
             <Button 
               className="hidden md:flex rounded-xl bg-primary hover:bg-primary/80 text-black transition-all px-10 py-8 italic font-black text-base tracking-[0.2em] shadow-[0_0_20px_rgba(255,184,0,0.4)]"
             >
-              REGISTER HERE
+              ENLIST NOW
             </Button>
           </Link>
 

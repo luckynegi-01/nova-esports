@@ -2,17 +2,15 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { Menu } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
 
 const navLinks = [
-  { name: 'HOME', href: '/#home' },
-  { name: 'ABOUT', href: '/#about' },
-  { name: 'SCRIMS', href: '/#events' },
-  { name: 'GALLERY', href: '/#gallery' },
-  { name: 'CONTACT', href: '/#contact' },
+  { name: 'HOME', href: '/' },
+  { name: 'SCRIMS', href: '/scrims' },
+  { name: 'REGISTER', href: '/register' },
 ]
 
 export const Navbar = () => {

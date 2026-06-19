@@ -49,7 +49,7 @@ export const Navbar = () => {
           </div>
         </Link>
 
-        {/* Desktop Links - Using Div Flexbox instead of UL */}
+        {/* Desktop Links - Using Div Flexbox */}
         <div className="hidden lg:flex items-center gap-5">
           {navLinks.map((link) => (
             <Link 
@@ -89,9 +89,6 @@ export const Navbar = () => {
                     {link.name}
                   </Link>
                 ))}
-                <div className="mt-auto pb-8">
-                   <p className="text-[8px] text-muted-foreground tracking-widest font-black italic uppercase">INNOVATE. INSPIRE. IMPACT.</p>
-                </div>
               </div>
             </SheetContent>
           </Sheet>

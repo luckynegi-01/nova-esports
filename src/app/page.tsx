@@ -23,6 +23,7 @@ import { CyberneticBackground } from '@/components/CyberneticBackground'
 import { MatchDashboard } from '@/components/MatchDashboard'
 import { QualifiedTeams } from '@/components/QualifiedTeams'
 import { ScrimsGallery } from '@/components/ScrimsGallery'
+import { ContactSection } from '@/components/ContactSection'
 import Image from 'next/image'
 
 export default function Home() {
@@ -132,6 +133,9 @@ export default function Home() {
       <section id="gallery" className="section-container bg-white/[0.02]">
          <ScrimsGallery />
       </section>
+
+      {/* CONTACT SECTION */}
+      <ContactSection />
 
       {/* FOOTER */}
       <footer className="py-20 px-6 border-t border-white/5 bg-black/50 backdrop-blur-sm">

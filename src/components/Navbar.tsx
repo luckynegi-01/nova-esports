@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState, useEffect } from 'react'
@@ -80,7 +79,7 @@ export const Navbar = () => {
             <Button 
               className="hidden md:flex rounded-xl bg-primary hover:bg-primary/80 text-black transition-all px-10 py-8 italic font-black text-base tracking-[0.2em] shadow-[0_0_20px_rgba(255,184,0,0.4)]"
             >
-              ENLIST NOW
+              BOOK SLOT
             </Button>
           </Link>
 
@@ -106,7 +105,7 @@ export const Navbar = () => {
                   ))}
                   <Link href="/register" onClick={() => setIsOpen(false)}>
                     <Button className="w-full h-14 bg-primary text-black font-black italic tracking-widest text-lg rounded-xl">
-                      REGISTER
+                      BOOK SLOT
                     </Button>
                   </Link>
                 </div>

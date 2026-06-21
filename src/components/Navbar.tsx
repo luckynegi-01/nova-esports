@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
 import { PlaceHolderImages } from '@/lib/placeholder-images'
+import Img1 from '../Logo/Logo.jpeg'
 
 const navLinks = [
   { name: 'HOME', href: '/#home' },
@@ -34,38 +35,38 @@ export const Navbar = () => {
 
   return (
     <nav className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6 md:px-12",
+      "fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-4 md:px-8",
       scrolled 
-        ? "bg-black/90 backdrop-blur-2xl border-b border-primary/30 py-4" 
-        : "bg-transparent py-8"
+        ? "bg-black/90 backdrop-blur-2xl border-b border-primary/30 py-2" 
+        : "bg-transparent py-3"
     )}>
       <div className="max-w-[1800px] mx-auto flex items-center justify-between">
         {/* Left: Logo */}
-        <Link href="/" className="flex items-center gap-4 group">
-          <div className="relative w-12 h-12 md:w-16 md:h-16 rounded-2xl border-2 border-primary flex items-center justify-center overflow-hidden bg-black/40 shadow-[0_0_20px_rgba(255,184,0,0.3)] group-hover:bg-primary/10 transition-all">
+        <Link href="/" className="flex items-center gap-2 md:gap-3 group shrink-0">
+          <div className="relative w-10 h-10 md:w-12 md:h-12 rounded-lg border-2 border-primary flex items-center justify-center overflow-hidden bg-black/40 shadow-[0_0_20px_rgba(255,184,0,0.3)] group-hover:bg-primary/10 transition-all">
             <Image 
-              src={logoImage?.imageUrl || ''} 
+              src={Img1}
               alt="Nova Forge NF Logo" 
               fill 
               className="object-contain p-2"
               data-ai-hint="esports logo NF hexagon tactical"
             />
           </div>
-          <div className="flex flex-col">
-            <span className="text-xl md:text-2xl font-headline font-black tracking-[0.2em] italic text-white uppercase leading-none">
+          <div className="flex flex-col hidden sm:flex">
+            <span className="text-sm md:text-lg font-headline font-black tracking-[0.15em] italic text-white uppercase leading-none">
               NOVA FORGE
             </span>
-            <span className="text-[8px] md:text-[10px] tracking-[0.5em] text-primary font-bold uppercase mt-1">PRO SERIES</span>
+            <span className="text-[7px] md:text-[9px] tracking-[0.3em] text-primary font-bold uppercase mt-0.5">PRO SERIES</span>
           </div>
         </Link>
 
         {/* Center: Desktop Links */}
-        <div className="hidden lg:flex items-center gap-8 bg-white/5 backdrop-blur-md px-10 py-5 rounded-full border border-white/10">
+        <div className="hidden lg:flex items-center gap-4 bg-white/5 backdrop-blur-md px-6 py-3 rounded-full border border-white/10">
           {navLinks.map((link) => (
             <Link 
               key={link.name} 
               href={link.href}
-              className="text-[12px] font-headline font-black tracking-[0.2em] text-white/70 hover:text-primary transition-all uppercase relative group/link"
+              className="text-[10px] md:text-[11px] font-headline font-black tracking-[0.15em] text-white/70 hover:text-primary transition-all uppercase relative group/link"
             >
               {link.name}
               <span className="absolute -bottom-1 left-0 w-full h-[2px] bg-primary scale-x-0 group-hover/link:scale-x-100 transition-transform" />
@@ -75,9 +76,9 @@ export const Navbar = () => {
 
         {/* Right: Register Button */}
         <div className="flex items-center gap-6">
-          <Link href="/register">
+          <Link href="/register" className="hidden sm:block">
             <Button 
-              className="hidden md:flex rounded-xl bg-primary hover:bg-primary/80 text-black transition-all px-10 py-8 italic font-black text-base tracking-[0.2em] shadow-[0_0_20px_rgba(255,184,0,0.4)]"
+              className="rounded-lg bg-primary hover:bg-primary/80 text-black transition-all px-6 py-2 italic font-black text-xs md:text-sm tracking-[0.15em] shadow-[0_0_20px_rgba(255,184,0,0.4)]"
             >
               BOOK SLOT
             </Button>
@@ -87,11 +88,11 @@ export const Navbar = () => {
           <div className="lg:hidden">
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="text-white hover:bg-primary/20 h-12 w-12 border border-white/10 rounded-xl">
+                <Button variant="ghost" size="icon" className="text-white hover:bg-primary/20 h-10 w-10 border border-white/10 rounded-lg">
                   <Menu className="w-7 h-7" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="bg-black/95 border-l border-primary/30 p-10 w-[300px]">
+              <SheetContent side="right" className="bg-black/95 border-l border-primary/30 p-6 w-[280px]">
                 <div className="flex flex-col gap-6 mt-16">
                   {navLinks.map((link) => (
                     <Link 

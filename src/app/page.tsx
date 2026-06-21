@@ -1,10 +1,12 @@
 
 "use client"
 
-import React from 'react'
+import React, { Suspense } from 'react'
+import dynamic from 'next/dynamic'
 import { Navbar } from '@/components/Navbar'
 import { Hero3DLogo } from '@/components/Hero3DLogo'
 import { PlaceHolderImages } from '@/lib/placeholder-images'
+import LogoImg from '@/Logo/Logo.jpeg'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { 
@@ -22,12 +24,14 @@ import {
   Shield
 } from 'lucide-react'
 import { CyberneticBackground } from '@/components/CyberneticBackground'
-import { MatchDashboard } from '@/components/MatchDashboard'
-import { QualifiedTeams } from '@/components/QualifiedTeams'
-import { ScrimsGallery } from '@/components/ScrimsGallery'
-import { ContactSection } from '@/components/ContactSection'
 import Image from 'next/image'
 import Link from 'next/link'
+
+// Lazy load below-the-fold components
+const MatchDashboard = dynamic(() => import('@/components/MatchDashboard').then(mod => ({ default: mod.MatchDashboard })), { ssr: false })
+const QualifiedTeams = dynamic(() => import('@/components/QualifiedTeams').then(mod => ({ default: mod.QualifiedTeams })), { ssr: false })
+const ScrimsGallery = dynamic(() => import('@/components/ScrimsGallery').then(mod => ({ default: mod.ScrimsGallery })), { ssr: false })
+const ContactSection = dynamic(() => import('@/components/ContactSection').then(mod => ({ default: mod.ContactSection })), { ssr: false })
 
 export default function Home() {
   const sponsors = {
@@ -42,7 +46,7 @@ export default function Home() {
     ]
   }
 
-  const brandLogo = PlaceHolderImages.find(img => img.id === 'brand-logo')
+  // Using actual logo file instead of placeholder
 
   return (
     <main className="min-h-screen bg-black overflow-x-hidden">
@@ -233,7 +237,7 @@ export default function Home() {
             <div className="flex flex-col md:flex-row items-center justify-between gap-12">
                <div className="flex items-center gap-4">
                   <div className="relative w-12 h-12 rounded-xl border border-primary/30 overflow-hidden">
-                     <Image src={brandLogo?.imageUrl || ''} alt="NF Logo" fill className="object-contain p-1" />
+                     <Image src={LogoImg} alt="NF Logo" fill className="object-contain p-1" />
                   </div>
                   <div className="flex flex-col items-center md:items-start gap-1">
                     <p className="text-[12px] text-white tracking-[0.4em] font-black uppercase">NOVA FORGE ESPORTS</p>

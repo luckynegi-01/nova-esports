@@ -10,9 +10,14 @@ export const HeroGuardian: React.FC = () => {
   useEffect(() => {
     if (!containerRef.current) return
 
+    const isMobile = window.innerWidth < 768
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000)
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
+    const renderer = new THREE.WebGLRenderer({ 
+      alpha: true, 
+      antialias: !isMobile,
+      powerPreference: 'high-performance'
+    })
     
     renderer.setSize(containerRef.current.clientWidth, containerRef.current.clientHeight)
     containerRef.current.appendChild(renderer.domElement)
@@ -23,8 +28,8 @@ export const HeroGuardian: React.FC = () => {
     // Abstract geometric mascot (Core)
     const coreGeometry = new THREE.IcosahedronGeometry(1, 0)
     const coreMaterial = new THREE.MeshPhongMaterial({
-      color: 0x00A3FF, // Ocean Blue
-      emissive: 0x003366,
+      color: 0xFFB800, // Gold
+      emissive: 0xFF6000,
       shininess: 100,
       flatShading: true,
       wireframe: true
@@ -34,17 +39,17 @@ export const HeroGuardian: React.FC = () => {
 
     // Outer ring
     const ringGeometry = new THREE.TorusGeometry(1.5, 0.05, 16, 100)
-    const ringMaterial = new THREE.MeshBasicMaterial({ color: 0x80DDFF, transparent: true, opacity: 0.5 })
+    const ringMaterial = new THREE.MeshBasicMaterial({ color: 0xFFC700, transparent: true, opacity: 0.5 })
     const ring = new THREE.Mesh(ringGeometry, ringMaterial)
     ring.rotation.x = Math.PI / 2
     mascotGroup.add(ring)
 
     // Floating cubes (satellites)
     const satellites: THREE.Mesh[] = []
-    const satCount = 6
+    const satCount = isMobile ? 3 : 6
     for(let i=0; i<satCount; i++) {
         const satGeo = new THREE.BoxGeometry(0.2, 0.2, 0.2)
-        const satMat = new THREE.MeshPhongMaterial({ color: 0x80DDFF, emissive: 0x00A3FF })
+        const satMat = new THREE.MeshPhongMaterial({ color: 0xFFC700, emissive: 0xFFB800 })
         const sat = new THREE.Mesh(satGeo, satMat)
         const angle = (i / satCount) * Math.PI * 2
         sat.position.x = Math.cos(angle) * 2
@@ -56,10 +61,10 @@ export const HeroGuardian: React.FC = () => {
     scene.add(mascotGroup)
 
     // Lights
-    const light = new THREE.PointLight(0x80DDFF, 2, 100)
+    const light = new THREE.PointLight(0xFFB800, 2, 100)
     light.position.set(5, 5, 5)
     scene.add(light)
-    scene.add(new THREE.AmbientLight(0xffffff, 0.5))
+    scene.add(new THREE.AmbientLight(0xFFB800, 0.5))
 
     camera.position.z = 6
 
@@ -76,7 +81,17 @@ export const HeroGuardian: React.FC = () => {
         }
     }
 
-    window.addEventListener('mousemove', handleMouseMove)
+    let throttleTimer: ReturnType<typeof setTimeout> | null = null
+    const throttledMouseMove = (event: MouseEvent) => {
+      if (!throttleTimer) {
+        handleMouseMove(event)
+        throttleTimer = setTimeout(() => {
+          throttleTimer = null
+        }, 50)
+      }
+    }
+
+    window.addEventListener('mousemove', throttledMouseMove)
 
     const animate = () => {
       requestAnimationFrame(animate)
@@ -114,7 +129,7 @@ export const HeroGuardian: React.FC = () => {
     window.addEventListener('resize', handleResize)
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove)
+      window.removeEventListener('mousemove', throttledMouseMove)
       window.removeEventListener('resize', handleResize)
       containerRef.current?.removeChild(renderer.domElement)
     }

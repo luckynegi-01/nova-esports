@@ -9,27 +9,29 @@ export const CyberneticBackground: React.FC = () => {
   useEffect(() => {
     if (!containerRef.current) return
 
+    const isMobile = window.innerWidth < 768
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isMobile })
     
     renderer.setSize(window.innerWidth, window.innerHeight)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 2))
+    renderer.powerPreference = 'high-performance'
     containerRef.current.appendChild(renderer.domElement)
 
     /**
-     * Galaxy Parameters
+     * Galaxy Parameters - Optimized for performance
      */
     const parameters = {
-      count: 15000,
+      count: isMobile ? 5000 : 10000,
       size: 0.015,
       radius: 8,
       branches: 3,
       spin: 1,
       randomness: 0.5,
       randomnessPower: 3,
-      insideColor: '#A855F7',
-      outsideColor: '#1e1b4b'
+      insideColor: '#FFB800',
+      outsideColor: '#FF6000'
     }
 
     let geometry: THREE.BufferGeometry | null = null
@@ -101,15 +103,27 @@ export const CyberneticBackground: React.FC = () => {
     let mouseX = 0
     let mouseY = 0
     let scrollY = 0
+    let lastMouseUpdate = 0
 
-    const handleMouseMove = (event: MouseEvent) => {
+    const throttle = (callback: Function, delay: number) => {
+      let last = 0
+      return (...args: any[]) => {
+        const now = Date.now()
+        if (now - last >= delay) {
+          callback(...args)
+          last = now
+        }
+      }
+    }
+
+    const handleMouseMove = throttle((event: MouseEvent) => {
       mouseX = (event.clientX / window.innerWidth) - 0.5
       mouseY = (event.clientY / window.innerHeight) - 0.5
-    }
+    }, 50)
 
-    const handleScroll = () => {
+    const handleScroll = throttle(() => {
       scrollY = window.scrollY
-    }
+    }, 100)
 
     window.addEventListener('mousemove', handleMouseMove)
     window.addEventListener('scroll', handleScroll)

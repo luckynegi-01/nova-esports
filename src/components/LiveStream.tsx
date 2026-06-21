@@ -3,6 +3,7 @@
 import React from 'react'
 import { Play, Users, MessageSquare, Shield, Share2 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
+import { cn } from '@/lib/utils'
 
 export const LiveStream: React.FC = () => {
   return (

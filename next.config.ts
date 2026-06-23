@@ -36,7 +36,7 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react'],
   },
-  swcMinify: true,
+ 
   compress: true,
 };
 
